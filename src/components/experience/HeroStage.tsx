@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useEffect, useState } from 'react'
 
 import { StageBoundary } from './StageBoundary'
 
@@ -32,6 +33,28 @@ function EnsoStaticFallback() {
 }
 
 export function HeroStage() {
+  const [hydrated, setHydrated] = useState(false)
+
+  // Defer WebGL initialization until after LCP & initial paint settle so TBT stays near 0ms
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setHydrated(true), { timeout: 1400 })
+      return () => win.cancelIdleCallback?.(id)
+    }
+
+    const timer = window.setTimeout(() => setHydrated(true), 900)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  if (!hydrated) {
+    return <EnsoStaticFallback />
+  }
+
   return (
     <StageBoundary
       className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,black_0%,black_74%,transparent_100%)]"

@@ -1,3 +1,5 @@
+'use client'
+
 import type { StaticImageData } from 'next/image'
 
 import person1 from '@/assets/images/person1.png'
@@ -7,6 +9,7 @@ import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { type MonkMember, MONKS_CONTENT } from '@/data/content'
+import { useI18n } from '@/i18n'
 
 import { MonkCard } from './MonkCard'
 
@@ -19,6 +22,8 @@ const MONK_IMAGES: Record<MonkMember['imageKey'], StaticImageData> = {
 const CARD_TONES = ['sage', 'earth', 'washi'] as const
 
 export function MonksSection() {
+  const { dict } = useI18n()
+
   return (
     <section id={MONKS_CONTENT.id} className="relative scroll-mt-24 px-6 py-24 sm:px-12 lg:py-32">
       {/* Feathered botanical bamboo & ink water-ring background — zero harsh cuts */}
@@ -74,24 +79,24 @@ export function MonksSection() {
           <div className="space-y-3">
             <Reveal variant="fadeInTop">
               <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-                Linhagem
+                {dict.monks.eyebrow}
               </p>
             </Reveal>
             <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-              <SplitTextReveal text="Guardiões da" />{' '}
+              <SplitTextReveal text={dict.monks.titlePrefix} />{' '}
               <span className="italic text-earth-500">
-                <SplitTextReveal text="tradição" delay={0.14} />
+                <SplitTextReveal text={dict.monks.titleItalic} delay={0.14} />
               </span>
             </h2>
           </div>
 
           <p className="max-w-sm text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-            <BlurTextReveal text={MONKS_CONTENT.caption} delay={0.14} />
+            <BlurTextReveal text={dict.monks.caption} delay={0.14} />
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {MONKS_CONTENT.members.map((member, index) => (
+          {dict.monks.members.map((member, index) => (
             <Reveal
               key={member.id}
               variant="fadeInBottom"

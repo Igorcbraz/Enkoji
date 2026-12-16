@@ -10,8 +10,10 @@ import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { FAQ_CONTENT } from '@/data/faq'
 import { EXTERNAL_LINKS } from '@/data/links'
+import { useI18n } from '@/i18n'
 
 export function FaqSection() {
+  const { dict } = useI18n()
   const [openId, setOpenId] = useState<string | null>(FAQ_CONTENT.items[0]?.id ?? null)
 
   return (
@@ -21,19 +23,19 @@ export function FaqSection() {
         <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5">
           <Reveal variant="fadeInTop">
             <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-              {FAQ_CONTENT.badge}
+              {dict.faq.badge}
             </p>
           </Reveal>
 
           <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-            <SplitTextReveal text={FAQ_CONTENT.title} />{' '}
+            <SplitTextReveal text={dict.faq.title} />{' '}
             <span className="italic text-earth-500">
-              <SplitTextReveal text={FAQ_CONTENT.titleItalic} delay={0.14} />
+              <SplitTextReveal text={dict.faq.titleItalic} delay={0.14} />
             </span>
           </h2>
 
           <p className="max-w-md text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-            <BlurTextReveal text={FAQ_CONTENT.caption} />
+            <BlurTextReveal text={dict.faq.caption} />
           </p>
 
           <Reveal variant="fadeInBottom" delay={0.12} className="pt-2">
@@ -43,7 +45,7 @@ export function FaqSection() {
               className="group inline-flex items-center gap-2.5 rounded-full bg-washi-sage/80 px-5 py-3 text-xs font-medium tracking-[0.14em] text-moss-800 uppercase transition duration-300 hover:bg-moss-600 hover:text-washi"
             >
               <MessageCircle className="h-4 w-4 text-moss-600 transition group-hover:text-washi" />
-              <span>Ainda com dúvida? Fale no WhatsApp</span>
+              <span>{dict.faq.whatsappCta}</span>
               <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
             </TrackedLink>
           </Reveal>
@@ -51,7 +53,7 @@ export function FaqSection() {
 
         {/* Right Accordion Column */}
         <div className="divide-y divide-moss-500/14 lg:col-span-7">
-          {FAQ_CONTENT.items.map((item, idx) => {
+          {dict.faq.items.map((item, idx) => {
             const isOpen = openId === item.id
             return (
               <Reveal key={item.id} variant="fadeInBottom" delay={0.04 * idx}>

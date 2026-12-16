@@ -5,6 +5,7 @@ import Image, { type StaticImageData } from 'next/image'
 import { type KeyboardEvent, useState } from 'react'
 
 import type { MonkMember } from '@/data/content'
+import { useI18n } from '@/i18n'
 
 interface MonkCardProps {
   member: MonkMember
@@ -24,6 +25,7 @@ const TONE_CLASSES: Record<MonkCardProps['tone'], string> = {
  * is always silky smooth in both directions with 0px parent height shift.
  */
 export function MonkCard({ member, imageSrc, tone }: MonkCardProps) {
+  const { dict } = useI18n()
   const [flipped, setFlipped] = useState(false)
 
   const toggleFlip = () => {
@@ -41,27 +43,20 @@ export function MonkCard({ member, imageSrc, tone }: MonkCardProps) {
   }
 
   return (
-    <article
-      role="button"
-      tabIndex={0}
-      aria-pressed={flipped}
-      aria-label={
-        flipped
-          ? `Voltar para retrato de ${member.name}`
-          : `Virar card para ler a biografia completa de ${member.name}`
-      }
-      onClick={toggleFlip}
-      onKeyDown={handleKeyDown}
-      data-cursor={flipped ? 'VOLTAR' : 'VIRAR'}
-      className="group relative h-[500px] cursor-pointer [perspective:1500px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600 sm:h-[520px]"
-    >
+    <article className="group relative h-[500px] [perspective:1500px] sm:h-[520px]">
       <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        onClick={toggleFlip}
+        onKeyDown={handleKeyDown}
+        data-cursor={flipped ? dict.monks.cursorBack : dict.monks.cursorFlip}
         style={{
           transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
           transformStyle: 'preserve-3d',
           transition: 'transform 820ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className="relative h-full w-full will-change-transform"
+        className="relative h-full w-full cursor-pointer will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
       >
         {/* FRONT FACE — Portrait & Concise Introduction */}
         <div
@@ -102,7 +97,7 @@ export function MonkCard({ member, imageSrc, tone }: MonkCardProps) {
               className="h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-180"
               aria-hidden="true"
             />
-            <span>Toque para ler biografia</span>
+            <span>{dict.monks.tapToRead}</span>
           </div>
         </div>
 
@@ -164,7 +159,7 @@ export function MonkCard({ member, imageSrc, tone }: MonkCardProps) {
               ))}
             </div>
             <span className="text-[10px] font-medium tracking-[0.18em] text-earth-600 uppercase">
-              Toque para virar
+              {dict.monks.tapToFlip}
             </span>
           </div>
         </div>

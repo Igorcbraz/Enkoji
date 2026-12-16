@@ -24,13 +24,14 @@ import { TempleStatusBadge } from '@/components/ui/TempleStatusBadge'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { VISIT_CONTENT } from '@/data/content'
 import { EXTERNAL_LINKS } from '@/data/links'
-import { SITE } from '@/data/site'
+import { useI18n } from '@/i18n'
 
 interface VisitSectionProps {
   syncedWithGoogle?: boolean
 }
 
 export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
+  const { dict } = useI18n()
   const [routesOpen, setRoutesOpen] = useState(false)
 
   const scheduleCard = VISIT_CONTENT.cards[0]
@@ -116,13 +117,13 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
           <div className="space-y-4">
             <TempleStatusBadge />
             <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-              <SplitTextReveal text="Venha nos" />{' '}
+              <SplitTextReveal text={dict.visit.titlePrefix} />{' '}
               <span className="italic text-earth-500">
-                <SplitTextReveal text="visitar" delay={0.14} />
+                <SplitTextReveal text={dict.visit.titleItalic} delay={0.14} />
               </span>
             </h2>
             <p className="max-w-md text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-              <BlurTextReveal text={VISIT_CONTENT.caption} />
+              <BlurTextReveal text={dict.visit.caption} />
             </p>
           </div>
 
@@ -132,12 +133,12 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                 <Clock className="h-4 w-4 text-moss-600" aria-hidden="true" />
               </span>
               <span className="text-xs font-medium tracking-[0.2em] uppercase">
-                Horários de Visitação
+                {dict.visit.hoursHeading}
               </span>
             </div>
 
             <dl className="divide-y divide-moss-500/15">
-              {scheduleCard.lines.map((line) => (
+              {dict.visit.hoursLines.map((line) => (
                 <div
                   key={line.day}
                   className="flex items-baseline justify-between gap-4 py-4 text-sm sm:text-base"
@@ -154,13 +155,13 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
               <TrackedLink
                 href={scheduleCard.href}
                 analyticsKey={scheduleCard.analyticsKey}
-                data-cursor="AGENDA"
+                data-cursor={dict.visit.cursorSchedule}
                 className="group inline-flex items-center gap-3 rounded-full bg-moss-500/10 py-2.5 pr-5 pl-3 text-xs font-medium tracking-[0.16em] text-moss-700 uppercase transition duration-300 hover:bg-moss-600 hover:text-washi"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-washi/80 text-moss-700 transition group-hover:bg-washi/20 group-hover:text-washi">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <span>{scheduleCard.buttonLabel}</span>
+                <span>{dict.visit.scheduleButton}</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
@@ -169,8 +170,8 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
             </div>
 
             <p className="text-justify text-xs leading-relaxed text-ink-muted">
-              {VISIT_CONTENT.scheduleNote}
-              {syncedWithGoogle ? ' Horários sincronizados com o perfil oficial no Google.' : ''}
+              {dict.visit.scheduleNote}
+              {syncedWithGoogle ? ` ${dict.visit.syncedGoogleNote}` : ''}
             </p>
           </Reveal>
         </div>
@@ -212,16 +213,16 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                   <Trees className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="rounded-full bg-washi/70 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-moss-700 uppercase">
-                  Imersão
+                  {dict.visit.retreatBadge}
                 </span>
               </div>
 
               <h3 className="font-display text-4xl font-light text-moss-800">
-                {retreatCard.title}
+                {dict.visit.retreatTitle}
               </h3>
 
               <p className="text-justify text-sm leading-relaxed text-ink-soft sm:text-[15px] sm:leading-7">
-                {retreatCard.summary}
+                {dict.visit.retreatSummary}
               </p>
             </div>
 
@@ -229,10 +230,10 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
               <TrackedLink
                 href={retreatCard.href}
                 analyticsKey={retreatCard.analyticsKey}
-                data-cursor="RETIROS"
+                data-cursor={dict.visit.cursorRetreats}
                 className="inline-flex items-center gap-2.5 rounded-full bg-moss-600/90 px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-washi uppercase transition hover:bg-moss-700"
               >
-                <span>{retreatCard.buttonLabel}</span>
+                <span>{dict.visit.retreatButton}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </TrackedLink>
             </div>
@@ -272,20 +273,17 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="rounded-full bg-washi/70 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-earth-700 uppercase">
-                  Vale dos Templos
+                  {dict.visit.locationBadge}
                 </span>
               </div>
 
               <h3 className="font-display text-4xl font-light text-moss-800">
-                {locationCard.title}
+                {dict.visit.locationTitle}
               </h3>
 
               <div className="flex items-start gap-2.5 text-justify text-sm leading-relaxed text-ink-soft sm:text-[15px] sm:leading-7">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-earth-600" aria-hidden="true" />
-                <p>
-                  {SITE.address.formatted} ({SITE.address.reference}).{' '}
-                  {SITE.address.independenceNote}
-                </p>
+                <p>{dict.visit.locationAddressNote}</p>
               </div>
             </div>
 
@@ -294,11 +292,11 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                 type="button"
                 onClick={() => setRoutesOpen((prev) => !prev)}
                 aria-expanded={routesOpen}
-                data-cursor="ROTAS"
+                data-cursor={dict.visit.cursorRoutes}
                 className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-earth-600/90 px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-washi uppercase transition hover:bg-earth-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-earth-600"
               >
                 <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Como chegar</span>
+                <span>{dict.visit.directionsButton}</span>
                 <ChevronDown
                   aria-hidden="true"
                   className={`h-3.5 w-3.5 transition-transform duration-300 ${
@@ -353,20 +351,20 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                   <Flower2 className="h-4 w-4 text-moss-600" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-medium tracking-[0.2em] uppercase">
-                  Práticas Fixas da Sangha
+                  {dict.visit.fixedPracticesHeading}
                 </span>
               </div>
-              <span className="text-[11px] text-ink-muted">Atividades regulares no templo</span>
+              <span className="text-[11px] text-ink-muted">{dict.visit.fixedPracticesSub}</span>
             </div>
 
             <dl className="grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
-              {scheduleCard.practices.map((practice) => (
+              {dict.visit.fixedPractices.map((practice) => (
                 <div
                   key={practice.day}
                   className="flex items-baseline justify-between gap-3 border-b border-moss-500/10 pb-3 text-xs sm:text-sm"
                 >
                   <dt className="text-ink-soft">
-                    {'href' in practice && practice.href ? (
+                    {practice.href ? (
                       <Link
                         href={practice.href}
                         className="inline-flex items-center gap-1 font-medium text-moss-800 underline decoration-moss-500/40 underline-offset-4 transition hover:text-moss-600"

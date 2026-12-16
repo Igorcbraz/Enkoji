@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 
 import grid1 from '@/assets/images/grid1.png'
@@ -9,6 +11,7 @@ import { ParallaxFrame } from '@/components/motion/ParallaxFrame'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { BUDDHISM_CONTENT } from '@/data/content'
+import { useI18n } from '@/i18n'
 
 function PrincipleIllustration({ term }: { term: string }) {
   if (term === 'Zazen') {
@@ -86,6 +89,8 @@ function PrincipleIllustration({ term }: { term: string }) {
 }
 
 export function BuddhismSection() {
+  const { dict } = useI18n()
+
   return (
     <section
       id={BUDDHISM_CONTENT.id}
@@ -158,29 +163,29 @@ export function BuddhismSection() {
             <div className="space-y-4">
               <Reveal variant="fadeInTop">
                 <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-                  Budismo Zen
+                  {dict.buddhism.eyebrow}
                 </p>
               </Reveal>
 
               <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-                <SplitTextReveal text="A quietude como" />{' '}
+                <SplitTextReveal text={dict.buddhism.titlePrefix} />{' '}
                 <span className="italic text-earth-500">
-                  <SplitTextReveal text="clareza" delay={0.14} />
+                  <SplitTextReveal text={dict.buddhism.titleItalic} delay={0.14} />
                 </span>
               </h2>
 
               <p className="text-justify text-sm leading-relaxed text-ink-soft sm:text-base sm:leading-7">
-                <BlurTextReveal text={BUDDHISM_CONTENT.description} />
+                <BlurTextReveal text={dict.buddhism.description} />
               </p>
             </div>
 
-            {/* Japanese Kanji + Portuguese Captions + Zen Line Illustrations (2x2 balanced grid) */}
+            {/* Japanese Kanji + Localized Captions + Zen Line Illustrations (2x2 balanced grid) */}
             <Reveal
               variant="fadeInBottom"
               delay={0.2}
               className="grid grid-cols-1 gap-4 sm:grid-cols-2"
             >
-              {BUDDHISM_CONTENT.principles.map((item) => (
+              {dict.buddhism.principles.map((item) => (
                 <div
                   key={item.term}
                   className="flex flex-col gap-2 rounded-3xl bg-washi-sage/45 p-5 backdrop-blur-xs"
@@ -215,7 +220,7 @@ export function BuddhismSection() {
               <div className="aspect-[16/10] overflow-hidden rounded-[1.75rem] shadow-[0_18px_46px_rgba(42,55,31,0.1)]">
                 <Image
                   src={grid2}
-                  alt="Praticantes em profunda quietude durante o Zazen"
+                  alt={dict.buddhism.altZazenDetail}
                   placeholder="blur"
                   sizes="(max-width: 1024px) 46vw, 38vw"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -227,7 +232,7 @@ export function BuddhismSection() {
               <div className="aspect-[16/10] overflow-hidden rounded-[1.75rem] shadow-[0_18px_46px_rgba(42,55,31,0.1)]">
                 <Image
                   src={grid1}
-                  alt="Relevo escultórico do rosto sereno de Buda"
+                  alt={dict.buddhism.altBuddhaRelief}
                   placeholder="blur"
                   sizes="(max-width: 1024px) 46vw, 38vw"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -243,7 +248,7 @@ export function BuddhismSection() {
             >
               <Image
                 src={grid3}
-                alt="Praticantes em meditação Zazen sentados sobre o tatame no Zendo do Templo Enkoji"
+                alt={dict.buddhism.altZendoHall}
                 placeholder="blur"
                 sizes="(max-width: 1024px) 94vw, 56vw"
                 className="h-full w-full object-cover"

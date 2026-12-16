@@ -2,17 +2,11 @@
 
 import { useSyncExternalStore } from 'react'
 
-interface TempleStatus {
-  isOpen: boolean
-  label: string
-}
+import { useI18n } from '@/i18n'
 
-const DEFAULT_STATUS: TempleStatus = {
-  isOpen: false,
-  label: 'Horário de Brasília',
-}
+type StatusKind = 'default' | 'open' | 'closed'
 
-function getCurrentTempleStatus(): TempleStatus {
+function getCurrentStatusKind(): StatusKind {
   try {
     const formatter = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Sao_Paulo',
@@ -33,28 +27,24 @@ function getCurrentTempleStatus(): TempleStatus {
     if (weekday === 'Sat') openEnd = 12 * 60
     if (weekday === 'Sun') openEnd = 13 * 60
 
-    const isOpen = totalMinutes >= openStart && totalMinutes < openEnd
-    return {
-      isOpen,
-      label: isOpen ? 'Aberto para visitação agora' : 'Em recolhimento · reabre às 9h',
-    }
+    return totalMinutes >= openStart && totalMinutes < openEnd ? 'open' : 'closed'
   } catch {
-    return DEFAULT_STATUS
+    return 'default'
   }
 }
 
-let cachedStatus: TempleStatus | null = null
+let cachedKind: StatusKind | null = null
 
-function getClientSnapshot(): TempleStatus {
-  if (!cachedStatus) {
-    cachedStatus = getCurrentTempleStatus()
+function getClientSnapshot(): StatusKind {
+  if (!cachedKind) {
+    cachedKind = getCurrentStatusKind()
   }
-  return cachedStatus
+  return cachedKind
 }
 
 function subscribe(callback: () => void) {
   const id = window.setInterval(() => {
-    cachedStatus = getCurrentTempleStatus()
+    cachedKind = getCurrentStatusKind()
     callback()
   }, 60000)
 
@@ -62,17 +52,23 @@ function subscribe(callback: () => void) {
 }
 
 export function TempleStatusBadge() {
-  const status = useSyncExternalStore(subscribe, getClientSnapshot, () => DEFAULT_STATUS)
+  const { dict } = useI18n()
+  const kind = useSyncExternalStore(subscribe, getClientSnapshot, () => 'default')
+  const isOpen = kind === 'open'
+  const label =
+    kind === 'open'
+      ? dict.status.openNow
+      : kind === 'closed'
+        ? dict.status.closedNow
+        : dict.status.defaultTimezone
 
   return (
     <div className="inline-flex items-center gap-2.5 text-xs tracking-[0.08em] text-ink-muted">
       <span
         aria-hidden="true"
-        className={`h-2 w-2 rounded-full ${
-          status.isOpen ? 'bg-moss-500 animate-pulse' : 'bg-earth-400'
-        }`}
+        className={`h-2 w-2 rounded-full ${isOpen ? 'bg-moss-500 animate-pulse' : 'bg-earth-400'}`}
       />
-      <span>{status.label}</span>
+      <span>{label}</span>
     </div>
   )
 }

@@ -8,6 +8,7 @@ import templeTwilight from '@/assets/images/grid-footer-1.jpg'
 import { SocialIcon } from '@/components/ui/SocialIcons'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { ZenVideoPlayer } from '@/components/ui/ZenVideoPlayer'
+import { useI18n } from '@/i18n'
 import { animateScrollTo } from '@/lib/smoothScroll'
 
 const MOBILE_REEL_URL = 'https://www.instagram.com/p/C0ACbOpP-es/'
@@ -20,6 +21,7 @@ const MOBILE_REEL_URL = 'https://www.instagram.com/p/C0ACbOpP-es/'
  *   present, or falls back cleanly to full-bleed custom-controlled playback + direct Reel link.
  */
 export function HeroVideoShowcase() {
+  const { dict } = useI18n()
   const frameRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -82,7 +84,7 @@ export function HeroVideoShowcase() {
 
   return (
     <section
-      aria-label="Filme de apresentação do Templo Enkoji"
+      aria-label={dict.videoShowcase.sectionAria}
       className="relative z-20 -mt-8 px-4 pb-6 sm:-mt-12 sm:px-12 lg:-mt-16 lg:pb-10"
     >
       {/* Plain div without transform or backdrop-filter so iframes always paint at true 100% */}
@@ -95,15 +97,15 @@ export function HeroVideoShowcase() {
                 <Film className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <span className="text-[11px] font-medium tracking-[0.16em] text-moss-800 uppercase">
-                Um Dia no Templo Enkoji
+                {dict.videoShowcase.barTitle}
               </span>
               <span className="hidden rounded-full bg-moss-500/10 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.12em] text-moss-700 uppercase sm:inline-block">
-                Meditação · Mata Atlântica
+                {dict.videoShowcase.barBadge}
               </span>
             </div>
 
             <span className="text-[10px] font-medium tracking-[0.14em] text-earth-600 uppercase sm:text-[11px]">
-              Filme · Retiro no Enkoji
+              {dict.videoShowcase.barSubtitle}
             </span>
           </div>
 
@@ -113,9 +115,9 @@ export function HeroVideoShowcase() {
               youtubeId="Xnja9FNbN-w"
               startSeconds={5}
               poster={templeTwilight}
-              posterAlt="Como é um Dia de Retiro no Templo Enkoji — Meditação, Yoga e Banho de Floresta"
-              ctaTitle="Assistir à Experiência no Templo"
-              ctaSubtitle="Como é um Dia de Retiro · Meditação, Yoga & Banho de Floresta"
+              posterAlt={dict.videoShowcase.desktopPosterAlt}
+              ctaTitle={dict.videoShowcase.desktopCtaTitle}
+              ctaSubtitle={dict.videoShowcase.desktopCtaSubtitle}
               aspectClass="aspect-video"
               sizes="(max-width: 1280px) 92vw, 1120px"
             />
@@ -128,9 +130,9 @@ export function HeroVideoShowcase() {
               youtubeId="Xnja9FNbN-w"
               startSeconds={5}
               poster={reelYanBadachu}
-              posterAlt="Monge Kōhō em contemplação nos jardins do Templo Enkoji — filme de Yan Badachu e Ronaldo Rimondini"
-              ctaTitle="Sentir o Templo Enkoji"
-              ctaSubtitle="Filme vertical · 1 min"
+              posterAlt={dict.videoShowcase.mobilePosterAlt}
+              ctaTitle={dict.videoShowcase.mobileCtaTitle}
+              ctaSubtitle={dict.videoShowcase.mobileCtaSubtitle}
               aspectClass="aspect-[9/16] max-h-[78svh]"
               localPlayingAspectClass="aspect-[9/16] max-h-[78svh]"
               playingAspectClass="aspect-video"
@@ -138,14 +140,14 @@ export function HeroVideoShowcase() {
             />
 
             <div className="flex items-center justify-between gap-3 border-t border-moss-500/10 bg-washi-warm px-4 py-2.5 text-[11px] text-ink-soft">
-              <span className="truncate">Vídeo: Yan Badachu · Drone: Ronaldo Rimondini</span>
+              <span className="truncate">{dict.videoShowcase.mobileCredits}</span>
               <TrackedLink
                 href={MOBILE_REEL_URL}
                 analyticsKey="hero.video.mobile.reel"
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-moss-600/10 px-3 py-1 font-medium text-moss-800 transition hover:bg-moss-600 hover:text-washi"
               >
                 <SocialIcon id="instagram" className="h-3 w-3" />
-                <span>Ver Reel</span>
+                <span>{dict.videoShowcase.mobileReelCta}</span>
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </TrackedLink>
             </div>

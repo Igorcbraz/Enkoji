@@ -23,95 +23,18 @@ import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { CAMINHADA_GOOGLE_MAPS_ROUTE_URL, CAMINHADA_ROUTE_META } from '@/data/caminhadaRoute'
+import { formatTemplate, useI18n } from '@/i18n'
 
-interface TrailCheckpoint {
-  id: string
-  step: string
-  time: string
-  km: string
-  elevation: string
-  title: string
-  streets: string
-  description: string
-  tipLabel: string
-  tipText: string
-  photo: StaticImageData
-  photoAlt: string
-  icon: 'pin' | 'steps' | 'trees' | 'temple'
+type CheckpointIconType = 'pin' | 'steps' | 'trees' | 'temple'
+
+const CHECKPOINT_MEDIA: Record<string, { photo: StaticImageData; icon: CheckpointIconType }> = {
+  concentracao: { photo: caixaDaguaImg, icon: 'pin' },
+  centro: { photo: encontroCentroImg, icon: 'steps' },
+  'estrada-mata': { photo: estradaTerraImg, icon: 'trees' },
+  chegada: { photo: gramadoTemploImg, icon: 'temple' },
 }
 
-const TRAIL_CHECKPOINTS: readonly TrailCheckpoint[] = [
-  {
-    id: 'concentracao',
-    step: '01',
-    time: '07h30',
-    km: 'Km 0,0',
-    elevation: '919 m',
-    title: 'Concentração na Caixa d’água',
-    streets: 'Av. Quinze de Novembro, 22 · Centro',
-    description:
-      'Ponto histórico de encontro onde a comunidade se reúne para boas-vindas, alongamento leve e sintonia coletiva antes de iniciar a descida em direção ao templo.',
-    tipLabel: 'Dica de ponto de encontro',
-    tipText:
-      'Chegue por volta das 7h30 para saída pontual às 8h. Em edições temáticas (como o Setembro Amarelo), o ponto pode sair do Itapecerica Shopping — sempre avisado no grupo de WhatsApp.',
-    photo: caixaDaguaImg,
-    photoAlt: 'Caixa d’água no centro de Itapecerica da Serra — ponto oficial de concentração',
-    icon: 'pin',
-  },
-  {
-    id: 'centro',
-    step: '02',
-    time: '08h00',
-    km: 'Km 0,2 – 1,8',
-    elevation: '904 → 825 m',
-    title: 'Praça da Bandeira & R. Manoel Máximino',
-    streets: 'Praça João Pessoa → Praça da Bandeira → R. Manoel Máximino da Rosa',
-    description:
-      'Os primeiros 1,8 km seguem em descida suave pelas ruas centrais até a rotatória (ponto mais baixo do trajeto, 825 m), transformando o caminhar urbano em atenção plena.',
-    tipLabel: 'Como se preparar',
-    tipText:
-      'Use tênis confortável, roupa leve, protetor solar e traga garrafa de água. O ritmo é acolhedor e acessível para iniciantes e todas as idades.',
-    photo: encontroCentroImg,
-    photoAlt: 'Grupo reunido no centro de Itapecerica da Serra iniciando a Caminhada Zen',
-    icon: 'steps',
-  },
-  {
-    id: 'estrada-mata',
-    step: '03',
-    time: '08h25',
-    km: 'Km 2,0 – 3,8',
-    elevation: '825 → 896 m',
-    title: 'Estr. Joaquim Cardoso Filho & Mata',
-    streets: 'Rotatória → Estr. Joaquim Cardoso Filho (~2,0 km) · Caminho do Turismo',
-    description:
-      'Quase metade do percurso serpenteia em meio à Mata Atlântica, subindo gradualmente até os 896 m enquanto o som da cidade dá lugar aos pássaros e ao ar serrano.',
-    tipLabel: 'Sobre o relevo',
-    tipText:
-      'O trajeto total tem 112 m de subida e 190 m de descida — com ondulações moderadas na estrada arborizada. Caminhe em presença, respeitando seu fôlego.',
-    photo: estradaTerraImg,
-    photoAlt: 'Participantes caminhando pela estrada arborizada cercada pela Mata Atlântica',
-    icon: 'trees',
-  },
-  {
-    id: 'chegada',
-    step: '04',
-    time: '08h55 – 10h00',
-    km: 'Km 4,0 – 4,6',
-    elevation: '876 → 828 m',
-    title: 'R. Siri → R. Izequias Hengles · Enkoji',
-    streets: 'R. Siri → R. Izequias Hengles, 485 · Chácara das Palmeiras',
-    description:
-      'Descida final até o portal do Templo Enkoji com acolhimento do monge nos jardins e meditação guiada no Hondō (9h15 às 10h). Edições especiais integram yoga, tai chi ou musicoterapia.',
-    tipLabel: 'Gratuita & sem inscrição',
-    tipText:
-      'A Caminhada Zen é totalmente gratuita e aberta a todos — não exige cadastro prévio, basta comparecer e confirmar avisos mensais no grupo oficial.',
-    photo: gramadoTemploImg,
-    photoAlt: 'Participantes da Caminhada Zen reunidos no gramado em frente ao Templo Enkoji',
-    icon: 'temple',
-  },
-] as const
-
-function CheckpointIcon({ icon }: { icon: TrailCheckpoint['icon'] }) {
+function CheckpointIcon({ icon }: { icon: CheckpointIconType }) {
   switch (icon) {
     case 'pin':
       return <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -129,6 +52,8 @@ function CheckpointIcon({ icon }: { icon: TrailCheckpoint['icon'] }) {
  * real SRTM altitudes, and clean documentary photos from each stage — zero boxy cards.
  */
 export function CaminhadaTrailMap() {
+  const { dict, locale } = useI18n()
+  const checkpoints = dict.caminhadas.trail.checkpoints
   const sectionRef = useRef<HTMLElement | null>(null)
   const routePathRef = useRef<SVGPathElement | null>(null)
   const walkerHaloRef = useRef<SVGCircleElement | null>(null)
@@ -176,9 +101,11 @@ export function CaminhadaTrailMap() {
   }, [])
 
   const activeStepIndex = Math.min(
-    TRAIL_CHECKPOINTS.length - 1,
-    Math.floor(scrollProgress * TRAIL_CHECKPOINTS.length)
+    checkpoints.length - 1,
+    Math.floor(scrollProgress * checkpoints.length)
   )
+  const formatDecimal = (val: number) =>
+    locale === 'pt' || locale === 'es' ? val.toFixed(1).replace('.', ',') : val.toFixed(1)
 
   return (
     <section ref={sectionRef} className="relative py-10 lg:py-16">
@@ -189,21 +116,22 @@ export function CaminhadaTrailMap() {
             <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
-                Percurso Oficial · {CAMINHADA_ROUTE_META.distanceDisplay} ·{' '}
+                {dict.caminhadas.trail.eyebrowPrefix} ·{' '}
+                {formatDecimal(CAMINHADA_ROUTE_META.distanceKm)} km ·{' '}
                 {CAMINHADA_ROUTE_META.durationDisplay}
               </span>
             </p>
           </Reveal>
 
           <h2 className="font-display text-4xl leading-[1.02] font-light text-moss-800 sm:text-5xl lg:text-6xl">
-            <SplitTextReveal text="Da Caixa d’água ao" />{' '}
+            <SplitTextReveal text={dict.caminhadas.trail.titlePrefix} />{' '}
             <span className="italic text-earth-500">
-              <SplitTextReveal text="silêncio do Hondō" delay={0.14} />
+              <SplitTextReveal text={dict.caminhadas.trail.titleItalic} delay={0.14} />
             </span>
           </h2>
 
           <p className="max-w-xl text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-            <BlurTextReveal text="Role pelo trajeto real para acompanhar cada rua, altitude e dica prática — da saída na Av. Quinze de Novembro até a chegada na Rua Izequias Hengles, 485." />
+            <BlurTextReveal text={dict.caminhadas.trail.description} />
           </p>
         </div>
 
@@ -212,13 +140,14 @@ export function CaminhadaTrailMap() {
           <div className="inline-flex items-center gap-3.5 rounded-full bg-washi-sage/65 px-5 py-2.5 text-xs backdrop-blur-sm">
             <span className="inline-flex items-center gap-1.5 font-sans font-semibold tabular-nums text-moss-800">
               <Footprints className="h-3.5 w-3.5 text-moss-600" aria-hidden="true" />
-              <span>
-                {(scrollProgress * CAMINHADA_ROUTE_META.distanceKm).toFixed(1).replace('.', ',')} km
-              </span>
+              <span>{formatDecimal(scrollProgress * CAMINHADA_ROUTE_META.distanceKm)} km</span>
             </span>
             <span aria-hidden="true" className="h-3.5 w-px bg-moss-500/20" />
             <span className="text-ink-muted">
-              Etapa {activeStepIndex + 1} de {TRAIL_CHECKPOINTS.length}
+              {formatTemplate(dict.caminhadas.trail.stepCounterTemplate, {
+                current: activeStepIndex + 1,
+                total: checkpoints.length,
+              })}
             </span>
           </div>
 
@@ -227,7 +156,7 @@ export function CaminhadaTrailMap() {
             analyticsKey="caminhadas.trail.google_maps"
             className="inline-flex items-center gap-1.5 rounded-full bg-moss-600/10 px-4 py-2.5 text-xs font-medium tracking-[0.12em] text-moss-800 uppercase transition hover:bg-moss-600 hover:text-washi"
           >
-            <span>Abrir rota</span>
+            <span>{dict.caminhadas.trail.openRouteBtn}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </TrackedLink>
         </div>
@@ -293,9 +222,10 @@ export function CaminhadaTrailMap() {
 
         {/* 4 Checkpoints */}
         <ol className="relative space-y-16 lg:space-y-24">
-          {TRAIL_CHECKPOINTS.map((cp, idx) => {
+          {checkpoints.map((cp, idx) => {
             const isLeft = idx % 2 === 0
             const reached = scrollProgress >= idx * 0.24
+            const media = CHECKPOINT_MEDIA[cp.id] ?? CHECKPOINT_MEDIA.concentracao!
 
             return (
               <li
@@ -324,7 +254,7 @@ export function CaminhadaTrailMap() {
                         : 'border-moss-500/30 bg-washi text-moss-700'
                     }`}
                   >
-                    <CheckpointIcon icon={cp.icon} />
+                    <CheckpointIcon icon={media.icon} />
                   </span>
                 </div>
 
@@ -377,7 +307,7 @@ export function CaminhadaTrailMap() {
                 >
                   <div className="relative aspect-[16/10] w-full max-w-md overflow-hidden rounded-2xl shadow-[0_14px_38px_rgba(42,55,31,0.12)] lg:inline-block">
                     <Image
-                      src={cp.photo}
+                      src={media.photo}
                       alt={cp.photoAlt}
                       placeholder="blur"
                       sizes="(max-width: 1024px) 84vw, 420px"

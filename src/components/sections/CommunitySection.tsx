@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowUpRight, Feather } from 'lucide-react'
 
 import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
@@ -8,8 +10,11 @@ import { SocialIcon } from '@/components/ui/SocialIcons'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { COMMUNITY_CONTENT } from '@/data/content'
 import { SOCIAL_CHANNELS } from '@/data/links'
+import { useI18n } from '@/i18n'
 
 export function CommunitySection() {
+  const { dict } = useI18n()
+
   return (
     <section
       id={COMMUNITY_CONTENT.experienceId}
@@ -41,15 +46,15 @@ export function CommunitySection() {
         <div className="mx-auto max-w-3xl space-y-5 text-center">
           <Reveal variant="fadeInTop">
             <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-              Encontro e Sangha
+              {dict.community.eyebrow}
             </p>
           </Reveal>
 
           <h2 className="font-display text-5xl leading-[1.02] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-            <SplitTextReveal text="Quando sentir o chamado," className="justify-center" />{' '}
+            <SplitTextReveal text={dict.community.titlePrefix} className="justify-center" />{' '}
             <span className="italic text-earth-500">
               <SplitTextReveal
-                text="o jardim estará aberto."
+                text={dict.community.titleItalic}
                 delay={0.14}
                 className="justify-center"
               />
@@ -57,7 +62,7 @@ export function CommunitySection() {
           </h2>
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base">
-            <BlurTextReveal text={COMMUNITY_CONTENT.caption} />
+            <BlurTextReveal text={dict.community.caption} />
           </p>
         </div>
 
@@ -73,14 +78,13 @@ export function CommunitySection() {
             <div className="space-y-5">
               <div className="space-y-2.5">
                 <p className="text-[11px] font-medium tracking-[0.2em] text-moss-600 uppercase">
-                  Sua voz fortalece a Sangha
+                  {dict.community.voiceEyebrow}
                 </p>
                 <h3 className="font-display text-3xl leading-tight font-light text-moss-800 sm:text-4xl">
-                  Já visitou o Templo Enkoji?
+                  {dict.community.visitedHeading}
                 </h3>
                 <p className="text-justify text-sm leading-relaxed text-ink-soft">
-                  Seu relato no Google ajuda novas pessoas a encontrarem um espaço de silêncio,
-                  meditação e acolhimento na serra.
+                  {dict.community.visitedBody}
                 </p>
               </div>
 
@@ -89,7 +93,7 @@ export function CommunitySection() {
                 <TrackedLink
                   href={COMMUNITY_CONTENT.reviewCtaHref}
                   analyticsKey={COMMUNITY_CONTENT.reviewAnalyticsKey}
-                  data-cursor="VIVÊNCIA"
+                  data-cursor={dict.community.cursorExperience}
                   className="group inline-flex w-full items-center justify-between gap-4 rounded-xl bg-moss-600 px-5 py-4 text-washi shadow-[0_14px_34px_rgba(66,84,49,0.22)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600"
                 >
                   <span className="flex items-center gap-3.5">
@@ -101,11 +105,9 @@ export function CommunitySection() {
                     </span>
                     <span className="flex flex-col text-left">
                       <span className="text-xs font-medium tracking-[0.14em] uppercase">
-                        {COMMUNITY_CONTENT.reviewCtaLabel}
+                        {dict.community.reviewCta}
                       </span>
-                      <span className="text-[11px] text-washi/78">
-                        Compartilhe sua visita no Google
-                      </span>
+                      <span className="text-[11px] text-washi/78">{dict.community.reviewSub}</span>
                     </span>
                   </span>
 
@@ -120,28 +122,31 @@ export function CommunitySection() {
             {/* Integrated 6-Channel Official Bar — architectural straight geometry */}
             <div className="space-y-3 border-t border-moss-500/12 pt-6">
               <p className="text-[10px] font-medium tracking-[0.2em] text-ink-muted uppercase">
-                Canais oficiais do templo
+                {dict.community.officialChannelsHeading}
               </p>
 
               <div
-                aria-label="Canais oficiais do Templo Enkoji"
+                aria-label={dict.community.officialChannelsAria}
                 className="grid grid-cols-6 overflow-hidden rounded-xl bg-washi-sage/60 ring-1 ring-moss-500/12 divide-x divide-moss-500/12"
               >
-                {SOCIAL_CHANNELS.map((channel) => (
-                  <TrackedLink
-                    key={channel.id}
-                    href={channel.href}
-                    analyticsKey={channel.analyticsKey}
-                    aria-label={channel.label}
-                    title={channel.label}
-                    className="group relative flex h-12 items-center justify-center text-moss-700 transition duration-300 hover:bg-moss-600 hover:text-washi focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-moss-600"
-                  >
-                    <SocialIcon
-                      id={channel.id}
-                      className="h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </TrackedLink>
-                ))}
+                {SOCIAL_CHANNELS.map((channel) => {
+                  const label = dict.community.channelLabels[channel.id] ?? channel.label
+                  return (
+                    <TrackedLink
+                      key={channel.id}
+                      href={channel.href}
+                      analyticsKey={channel.analyticsKey}
+                      aria-label={label}
+                      title={label}
+                      className="group relative flex h-12 items-center justify-center text-moss-700 transition duration-300 hover:bg-moss-600 hover:text-washi focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-moss-600"
+                    >
+                      <SocialIcon
+                        id={channel.id}
+                        className="h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110"
+                      />
+                    </TrackedLink>
+                  )
+                })}
               </div>
             </div>
           </div>

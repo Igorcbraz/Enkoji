@@ -26,6 +26,7 @@ import { SocialIcon } from '@/components/ui/SocialIcons'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { ZenVideoPlayer } from '@/components/ui/ZenVideoPlayer'
 import { type CreatorSpotlight, MEDIA_CONTENT, type PartnerBadgeKind } from '@/data/media'
+import { useI18n } from '@/i18n'
 
 const THUMBNAILS: Record<CreatorSpotlight['thumbnailKey'], StaticImageData> = {
   globoSp1,
@@ -56,6 +57,7 @@ function PartnerEmblem({ kind }: { kind: PartnerBadgeKind }) {
 }
 
 export function MediaSection() {
+  const { dict } = useI18n()
   const featured = MEDIA_CONTENT.featuredCreatorVideo
   const marqueeTrackRef = useRef<HTMLDivElement>(null)
   const pausedRef = useRef(false)
@@ -70,6 +72,7 @@ export function MediaSection() {
   // Continuous auto-scrolling + scroll-accelerated + pointer-draggable partner gratitude strip
   useEffect(() => {
     let rafId = 0
+    let isVisible = false
     let lastTime = performance.now()
     let lastScrollY = window.scrollY
     let scrollBoost = 0
@@ -78,12 +81,18 @@ export function MediaSection() {
       const nextY = window.scrollY
       const delta = Math.abs(nextY - lastScrollY)
       lastScrollY = nextY
-      scrollBoost = Math.min(220, scrollBoost + delta * 1.4)
+      if (isVisible) {
+        scrollBoost = Math.min(220, scrollBoost + delta * 1.4)
+      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
 
     const animate = (now: number) => {
+      if (!isVisible) {
+        rafId = 0
+        return
+      }
       const dt = Math.min(0.05, (now - lastTime) / 1000)
       lastTime = now
 
@@ -106,10 +115,24 @@ export function MediaSection() {
       rafId = window.requestAnimationFrame(animate)
     }
 
-    rafId = window.requestAnimationFrame(animate)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting)
+        if (nextVisible === isVisible) return
+        isVisible = nextVisible
+        if (isVisible && !rafId) {
+          lastTime = performance.now()
+          rafId = window.requestAnimationFrame(animate)
+        }
+      },
+      { rootMargin: '240px 0px' }
+    )
+
+    if (marqueeTrackRef.current) observer.observe(marqueeTrackRef.current)
 
     return () => {
-      window.cancelAnimationFrame(rafId)
+      observer.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
     }
   }, [])
@@ -159,26 +182,26 @@ export function MediaSection() {
             <Reveal variant="fadeInTop">
               <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
                 <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{MEDIA_CONTENT.badge}</span>
+                <span>{dict.media.badge}</span>
               </p>
             </Reveal>
 
             <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-              <SplitTextReveal text={MEDIA_CONTENT.title} />{' '}
+              <SplitTextReveal text={dict.media.title} />{' '}
               <span className="italic text-earth-500">
-                <SplitTextReveal text={MEDIA_CONTENT.titleItalic} delay={0.14} />
+                <SplitTextReveal text={dict.media.titleItalic} delay={0.14} />
               </span>
             </h2>
 
             <p className="max-w-xl text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-              <BlurTextReveal text={MEDIA_CONTENT.caption} />
+              <BlurTextReveal text={dict.media.caption} />
             </p>
           </div>
 
           <Reveal variant="fadeInBottom">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-washi-sage/75 px-4 py-2 text-[11px] font-medium tracking-[0.1em] text-moss-800">
               <Compass className="h-3.5 w-3.5 shrink-0 text-moss-600" aria-hidden="true" />
-              <span>{MEDIA_CONTENT.tourismBadge}</span>
+              <span>{dict.media.tourismBadge}</span>
             </span>
           </Reveal>
         </div>
@@ -189,10 +212,10 @@ export function MediaSection() {
             <ZenVideoPlayer
               youtubeId={featured.youtubeId}
               poster={altarCeremony}
-              posterAlt={featured.title}
-              ctaTitle="Assistir ao Documentário"
-              ctaSubtitle="Portal Meu Retiro · História do Enkoji & Kinkaku-ji"
-              badgeText="Crédito · Portal Meu Retiro"
+              posterAlt={dict.media.featured.title}
+              ctaTitle={dict.media.featured.ctaTitle}
+              ctaSubtitle={dict.media.featured.ctaSubtitle}
+              badgeText={dict.media.featured.badgeText}
               aspectClass="aspect-video"
               sizes="(max-width: 1024px) 96vw, 56vw"
             />
@@ -200,13 +223,13 @@ export function MediaSection() {
             <div className="flex flex-col justify-between gap-5 p-6 sm:p-8">
               <div className="space-y-2">
                 <p className="text-[11px] font-medium tracking-[0.18em] text-earth-600 uppercase">
-                  {featured.creditLabel}
+                  {dict.media.featured.creditLabel}
                 </p>
                 <h3 className="font-display text-3xl leading-tight font-light text-moss-800">
-                  {featured.title}
+                  {dict.media.featured.title}
                 </h3>
                 <p className="text-justify text-sm leading-relaxed text-ink-soft">
-                  {featured.subtitle}
+                  {dict.media.featured.subtitle}
                 </p>
               </div>
 
@@ -216,7 +239,7 @@ export function MediaSection() {
                   analyticsKey="media.creator.meuretiro"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-moss-600/95 px-5 py-3 text-center text-xs font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-moss-700 sm:w-auto"
                 >
-                  <span>Conhecer Portal Meu Retiro</span>
+                  <span>{dict.media.featured.creatorCta}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </TrackedLink>
 
@@ -226,7 +249,7 @@ export function MediaSection() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-washi/90 px-5 py-3 text-center text-xs font-medium tracking-[0.14em] text-moss-800 uppercase ring-1 ring-moss-500/15 transition hover:bg-moss-600 hover:text-washi sm:w-auto"
                 >
                   <SocialIcon id="youtube" className="h-3.5 w-3.5 shrink-0" />
-                  <span>YouTube @temploenkoji</span>
+                  <span>{dict.media.featured.youtubeCta}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </TrackedLink>
               </div>
@@ -235,18 +258,18 @@ export function MediaSection() {
 
           {/* 4 Featured Creator & Press Spotlights */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {MEDIA_CONTENT.spotlights.map((item, idx) => (
+            {dict.media.spotlights.map((item, idx) => (
               <Reveal key={item.id} variant="fadeInBottom" delay={0.06 * idx}>
                 <TrackedLink
                   href={item.href}
                   analyticsKey={`media.credit.${item.id}`}
-                  data-cursor="CRÉDITO"
+                  data-cursor={dict.media.cursorCredit}
                   className="group relative flex h-full items-center gap-4 overflow-hidden rounded-[1.75rem] bg-washi-sage/65 p-3.5 backdrop-blur-md transition duration-500 hover:-translate-y-0.5 hover:bg-washi-sage"
                 >
                   <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl shadow-[0_10px_24px_rgba(42,55,31,0.14)]">
                     <Image
                       src={THUMBNAILS[item.thumbnailKey]}
-                      alt={`${item.title} — por ${item.creatorName}`}
+                      alt={`${item.title} — ${item.creatorName}`}
                       placeholder="blur"
                       sizes="110px"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -289,7 +312,7 @@ export function MediaSection() {
       <div className="relative z-10 mt-10 space-y-4">
         <div className="mx-auto max-w-screen-2xl px-6 sm:px-12">
           <p className="text-center text-[11px] font-medium tracking-[0.22em] text-ink-muted uppercase sm:text-left">
-            Nosso agradecimento especial também a quem divulga o Enkoji
+            {dict.media.partnersHeading}
           </p>
         </div>
 
@@ -329,7 +352,7 @@ export function MediaSection() {
                     {credit.name}
                   </span>
                   <span className="text-[10px] leading-tight text-ink-muted group-hover:text-washi/80">
-                    {credit.role}
+                    {dict.media.partnerRoles[credit.name] ?? credit.role}
                   </span>
                 </span>
                 <ArrowUpRight

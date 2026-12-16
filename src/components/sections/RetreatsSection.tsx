@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowRight, ArrowUpRight, Compass, Flower2, Footprints, Music, Trees } from 'lucide-react'
 import Link from 'next/link'
 
@@ -6,6 +8,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { RETREATS_CONTENT } from '@/data/content'
+import { useI18n } from '@/i18n'
 
 function renderPillarIcon(id: string) {
   switch (id) {
@@ -21,6 +24,8 @@ function renderPillarIcon(id: string) {
 }
 
 export function RetreatsSection() {
+  const { dict } = useI18n()
+
   return (
     <section
       id={RETREATS_CONTENT.id}
@@ -57,28 +62,28 @@ export function RetreatsSection() {
           <div className="space-y-4 lg:col-span-7">
             <Reveal variant="fadeInTop">
               <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-                {RETREATS_CONTENT.badge}
+                {dict.retreats.badge}
               </p>
             </Reveal>
 
             <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-              <SplitTextReveal text={RETREATS_CONTENT.title} />{' '}
+              <SplitTextReveal text={dict.retreats.title} />{' '}
               <span className="italic text-earth-500">
-                <SplitTextReveal text={RETREATS_CONTENT.titleItalic} delay={0.14} />
+                <SplitTextReveal text={dict.retreats.titleItalic} delay={0.14} />
               </span>
             </h2>
           </div>
 
           <div className="lg:col-span-5">
             <p className="text-justify text-sm leading-relaxed text-ink-soft sm:text-base sm:leading-7">
-              <BlurTextReveal text={RETREATS_CONTENT.caption} />
+              <BlurTextReveal text={dict.retreats.caption} />
             </p>
           </div>
         </div>
 
         {/* Open-Air Editorial Pillars (Zero Heavy Boxes — unmistakably informational) */}
         <div className="grid grid-cols-1 gap-x-10 gap-y-10 border-t border-moss-500/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {RETREATS_CONTENT.pillars.map((pillar, idx) => (
+          {dict.retreats.pillars.map((pillar, idx) => (
             <Reveal
               key={pillar.id}
               variant="fadeInBottom"
@@ -108,7 +113,7 @@ export function RetreatsSection() {
         {/* Unified Dual-Choice Action Bar — zero outer border frame, crisp fused 2-option bar */}
         <Reveal variant="fadeInBottom" delay={0.14} className="space-y-4">
           <p className="text-center text-[11px] font-medium tracking-[0.22em] text-ink-muted uppercase">
-            Escolha sua próxima vivência
+            {dict.retreats.chooseHeading}
           </p>
 
           <div className="mx-auto grid max-w-4xl grid-cols-1 divide-y divide-washi/15 overflow-hidden rounded-2xl shadow-[0_18px_46px_rgba(42,55,31,0.14)] md:grid-cols-2 md:divide-x md:divide-y-0 md:rounded-full">
@@ -116,7 +121,7 @@ export function RetreatsSection() {
             <TrackedLink
               href={RETREATS_CONTENT.primaryCtaHref}
               analyticsKey="retreats.prereserve"
-              data-cursor="RETIROS"
+              data-cursor={dict.retreats.cursorRetreats}
               className="group relative flex items-center justify-between gap-3 bg-moss-700 px-5 py-3.5 text-washi transition duration-300 hover:bg-moss-800 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-washi md:px-7 md:py-4.5"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -125,10 +130,10 @@ export function RetreatsSection() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-medium tracking-[0.15em] text-washi/75 uppercase">
-                    Retiro de 1 Dia
+                    {dict.retreats.optionRetreatEyebrow}
                   </p>
                   <p className="truncate font-display text-lg leading-tight font-light text-washi sm:text-2xl">
-                    {RETREATS_CONTENT.primaryCtaLabel}
+                    {dict.retreats.optionRetreatTitle}
                   </p>
                 </div>
               </div>
@@ -141,7 +146,7 @@ export function RetreatsSection() {
             {/* Option 2: Caminhada Zen */}
             <Link
               href="/caminhadas"
-              data-cursor="CAMINHADA"
+              data-cursor={dict.retreats.cursorWalk}
               className="group relative flex items-center justify-between gap-3 bg-earth-600 px-5 py-3.5 text-washi transition duration-300 hover:bg-earth-700 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-washi md:px-7 md:py-4.5"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -150,10 +155,10 @@ export function RetreatsSection() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-medium tracking-[0.15em] text-washi/80 uppercase">
-                    Gratuita · 1º Sábado · 8h
+                    {dict.retreats.optionWalkEyebrow}
                   </p>
                   <p className="truncate font-display text-lg leading-tight font-light text-washi sm:text-2xl">
-                    Conhecer a Caminhada Zen
+                    {dict.retreats.optionWalkTitle}
                   </p>
                 </div>
               </div>

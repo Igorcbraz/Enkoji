@@ -10,6 +10,7 @@ import { CinematicCursor } from '@/components/experience/CinematicCursor'
 import { SmoothScrollProvider } from '@/components/experience/SmoothScrollProvider'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { SITE } from '@/data/site'
+import { I18nProvider } from '@/i18n'
 import { cormorant, jakarta, kaushanScript } from '@/lib/fonts'
 import { buildStructuredData } from '@/lib/structuredData'
 
@@ -31,12 +32,29 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
+  applicationName: SITE.name,
+  category: 'Spirituality & Cultural Tourism',
+  classification: 'Buddhist Temple, Zen Meditation & Contemplative Retreats',
   alternates: {
     canonical: SITE.url,
+    languages: {
+      'pt-BR': SITE.url,
+      en: `${SITE.url}/?lang=en`,
+      es: `${SITE.url}/?lang=es`,
+      ja: `${SITE.url}/?lang=ja`,
+      'zh-CN': `${SITE.url}/?lang=zh`,
+      ko: `${SITE.url}/?lang=ko`,
+      'x-default': SITE.url,
+    },
+    types: {
+      'application/rss+xml': `${SITE.url}/feed.xml`,
+      'application/feed+json': `${SITE.url}/feed.json`,
+    },
   },
   openGraph: {
     type: 'website',
     locale: SITE.locale,
+    alternateLocale: ['en_US', 'es_ES', 'ja_JP', 'zh_CN', 'ko_KR'],
     url: SITE.url,
     siteName: SITE.name,
     title: SITE.title,
@@ -94,14 +112,16 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <MotionProvider>
-          <SmoothScrollProvider>
-            <AmbientScrollCanvas />
-            <CinematicCursor />
-            <div className="relative z-10">{children}</div>
-          </SmoothScrollProvider>
-        </MotionProvider>
-        <SpeedInsights />
+        <I18nProvider>
+          <MotionProvider>
+            <SmoothScrollProvider>
+              <AmbientScrollCanvas />
+              <CinematicCursor />
+              <div className="relative z-10">{children}</div>
+            </SmoothScrollProvider>
+          </MotionProvider>
+        </I18nProvider>
+        {process.env.VERCEL === '1' ? <SpeedInsights /> : null}
         {gaTrackingId ? <GoogleAnalytics gaId={gaTrackingId} /> : null}
       </body>
     </html>

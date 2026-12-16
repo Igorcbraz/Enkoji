@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { CONTRIBUTION_CONTENT } from '@/data/content'
+import { useI18n } from '@/i18n'
 
 interface ContributionModalProps {
   open: boolean
@@ -15,6 +16,7 @@ interface ContributionModalProps {
 const PIX_KEY = process.env.NEXT_PUBLIC_PIX_KEY?.trim() || ''
 
 export function ContributionModal({ open, onClose }: ContributionModalProps) {
+  const { dict } = useI18n()
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fechar janela de contribuição"
+              aria-label={dict.contribution.closeAria}
               className="absolute top-6 right-6 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-moss-500/10 text-moss-700 transition hover:bg-moss-500/20"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -74,24 +76,24 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
               <div className="space-y-3 pr-10">
                 <div className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-moss-600 uppercase">
                   <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                  <span>{CONTRIBUTION_CONTENT.eyebrow}</span>
+                  <span>{dict.contribution.eyebrow}</span>
                 </div>
 
                 <h2
                   id="contribution-modal-title"
                   className="font-display text-4xl leading-[1.02] font-light text-moss-800"
                 >
-                  {CONTRIBUTION_CONTENT.title}{' '}
-                  <span className="italic text-earth-500">{CONTRIBUTION_CONTENT.titleItalic}</span>
+                  {dict.contribution.title}{' '}
+                  <span className="italic text-earth-500">{dict.contribution.titleItalic}</span>
                 </h2>
 
                 <p className="text-justify text-sm leading-relaxed text-ink-soft">
-                  {CONTRIBUTION_CONTENT.description}
+                  {dict.contribution.description}
                 </p>
               </div>
 
               <ul className="space-y-2.5 rounded-2xl bg-washi-sage/60 p-5 text-xs leading-relaxed text-moss-900">
-                {CONTRIBUTION_CONTENT.purposes.map((purpose) => (
+                {dict.contribution.purposes.map((purpose) => (
                   <li key={purpose} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
@@ -106,7 +108,7 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-earth-100/75 px-4 py-3">
                   <div className="min-w-0">
                     <p className="text-[10px] font-medium tracking-[0.16em] text-earth-700 uppercase">
-                      Chave Pix
+                      {dict.contribution.pixLabel}
                     </p>
                     <p className="truncate font-mono text-xs text-moss-900">{PIX_KEY}</p>
                   </div>
@@ -118,12 +120,12 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
                     {copied ? (
                       <>
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copiado</span>
+                        <span>{dict.contribution.copiedBtn}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copiar</span>
+                        <span>{dict.contribution.copyBtn}</span>
                       </>
                     )}
                   </button>
@@ -137,7 +139,7 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
                   onClick={onClose}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-moss-600 px-6 py-3.5 text-xs font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-moss-700"
                 >
-                  <span>{CONTRIBUTION_CONTENT.officialCtaLabel}</span>
+                  <span>{dict.contribution.officialCta}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </TrackedLink>
 
@@ -148,7 +150,7 @@ export function ContributionModal({ open, onClose }: ContributionModalProps) {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-washi-sage/75 px-6 py-3 text-xs font-medium tracking-[0.12em] text-moss-800 uppercase transition hover:bg-washi-sage"
                 >
                   <MessageCircle className="h-4 w-4 text-moss-600" aria-hidden="true" />
-                  <span>{CONTRIBUTION_CONTENT.whatsappCtaLabel}</span>
+                  <span>{dict.contribution.whatsappCta}</span>
                 </TrackedLink>
               </div>
             </div>

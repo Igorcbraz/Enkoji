@@ -4,41 +4,10 @@ import { type PointerEvent, useEffect, useRef, useState } from 'react'
 
 import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
 import { Reveal } from '@/components/motion/Reveal'
-import { HISTORY_CONTENT } from '@/data/content'
-
-const VALUES_ROW_ONE = [
-  { word: 'Amor', note: 'Compaixão serena que acolhe todos os seres sem distinção.', filled: true },
-  {
-    word: 'Espiritualidade',
-    note: 'Presença viva no cotidiano, além das formas e palavras.',
-    filled: false,
-  },
-  {
-    word: 'Sustentabilidade',
-    note: 'Respeito profundo à Mata Atlântica que abriga o templo.',
-    filled: true,
-  },
-  { word: 'Integridade', note: 'Coerência entre pensamento, palavra e gesto.', filled: false },
-  {
-    word: 'Responsabilidade',
-    note: 'Cuidado consciente com a sangha e com as próximas gerações.',
-    filled: true,
-  },
-] as const
-
-const VALUES_ROW_TWO = [
-  { word: 'Quietude', note: 'O silêncio fértil onde a mente repousa e desperta.', filled: false },
-  {
-    word: 'Natureza',
-    note: 'A serra, a neblina e o vento como mestres silenciosos.',
-    filled: true,
-  },
-  { word: 'Excelência', note: 'Atenção plena dedicada até ao menor gesto diário.', filled: false },
-  { word: 'Abundância', note: 'Gratidão que reconhece a plenitude do instante.', filled: true },
-  { word: 'Prosperidade', note: 'Harmonia material e espiritual compartilhada.', filled: false },
-] as const
+import { useI18n } from '@/i18n'
 
 export function ValuesSection() {
+  const { dict } = useI18n()
   const sectionRef = useRef<HTMLElement | null>(null)
   const rowOneRef = useRef<HTMLDivElement | null>(null)
   const rowTwoRef = useRef<HTMLDivElement | null>(null)
@@ -52,9 +21,7 @@ export function ValuesSection() {
     startOffset: number
   } | null>(null)
 
-  const [activeNote, setActiveNote] = useState<string>(
-    'Passe o cursor ou arraste horizontalmente para contemplar os pilares que guiam o Enkoji.'
-  )
+  const [selectedNote, setSelectedNote] = useState<{ row: 1 | 2; idx: number } | null>(null)
 
   useEffect(() => {
     let targetProgress = 0
@@ -62,6 +29,7 @@ export function ValuesSection() {
     let ambientOffset = 0
     let lastTime = performance.now()
     let rafId = 0
+    let isVisible = false
 
     const computeProgress = () => {
       const el = sectionRef.current
@@ -74,6 +42,10 @@ export function ValuesSection() {
     }
 
     const tick = (now: number) => {
+      if (!isVisible) {
+        rafId = 0
+        return
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05)
       lastTime = now
 
@@ -101,12 +73,28 @@ export function ValuesSection() {
     smoothProgress = targetProgress
     window.addEventListener('scroll', computeProgress, { passive: true })
     window.addEventListener('resize', computeProgress, { passive: true })
-    rafId = window.requestAnimationFrame(tick)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting)
+        if (nextVisible === isVisible) return
+        isVisible = nextVisible
+        if (isVisible && !rafId) {
+          computeProgress()
+          lastTime = performance.now()
+          rafId = window.requestAnimationFrame(tick)
+        }
+      },
+      { rootMargin: '240px 0px' }
+    )
+
+    if (sectionRef.current) observer.observe(sectionRef.current)
 
     return () => {
+      observer.disconnect()
       window.removeEventListener('scroll', computeProgress)
       window.removeEventListener('resize', computeProgress)
-      window.cancelAnimationFrame(rafId)
+      if (rafId) window.cancelAnimationFrame(rafId)
     }
   }, [])
 
@@ -145,13 +133,19 @@ export function ValuesSection() {
     }
   }
 
-  const mission = HISTORY_CONTENT.pillars[0]
-  const vision = HISTORY_CONTENT.pillars[1]
+  const rowOneItems = dict.values.rowOne
+  const rowTwoItems = dict.values.rowTwo
+  const selectedItem = selectedNote
+    ? (selectedNote.row === 1 ? rowOneItems : rowTwoItems)[selectedNote.idx]
+    : null
+  const activeNote = selectedItem
+    ? `${selectedItem.word} — ${selectedItem.note}`
+    : dict.values.defaultNote
 
   return (
     <section
       ref={sectionRef}
-      aria-label="Missão, Visão e Valores"
+      aria-label={dict.values.ariaLabel}
       className="relative overflow-x-clip py-28 lg:py-40"
     >
       {/* Subtle full-width organic watercolor shift + lotus ink silhouette */}
@@ -197,13 +191,13 @@ export function ValuesSection() {
               aria-hidden="true"
               className="pointer-events-none absolute -top-10 -left-3 font-display text-8xl font-light italic text-moss-500/12 select-none"
             >
-              Missão
+              {dict.values.missionTitle}
             </span>
             <p className="relative text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-              Missão
+              {dict.values.missionTitle}
             </p>
             <p className="relative text-justify font-display text-2xl leading-snug font-light text-moss-900 sm:text-3xl lg:text-[2.1rem] lg:leading-[1.28]">
-              <BlurTextReveal text={mission.description} />
+              <BlurTextReveal text={dict.values.missionDescription} />
             </p>
           </Reveal>
 
@@ -216,13 +210,13 @@ export function ValuesSection() {
               aria-hidden="true"
               className="pointer-events-none absolute -top-10 -left-3 font-display text-8xl font-light italic text-earth-500/12 select-none lg:top-6"
             >
-              Visão
+              {dict.values.visionTitle}
             </span>
             <p className="relative text-xs font-medium tracking-[0.24em] text-earth-600 uppercase">
-              Visão
+              {dict.values.visionTitle}
             </p>
             <p className="relative text-justify font-display text-2xl leading-snug font-light text-moss-900 sm:text-3xl lg:text-[2.1rem] lg:leading-[1.28]">
-              <BlurTextReveal text={vision.description} delay={0.12} />
+              <BlurTextReveal text={dict.values.visionDescription} delay={0.12} />
             </p>
           </Reveal>
         </div>
@@ -240,7 +234,7 @@ export function ValuesSection() {
       >
         <div className="mx-auto max-w-screen-2xl px-6 sm:px-12">
           <p className="text-xs font-medium tracking-[0.26em] text-moss-600 uppercase">
-            Nossos Valores
+            {dict.values.valuesHeading}
           </p>
         </div>
 
@@ -257,12 +251,12 @@ export function ValuesSection() {
               ref={rowOneRef}
               className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
             >
-              {[...VALUES_ROW_ONE, ...VALUES_ROW_ONE, ...VALUES_ROW_ONE].map((item, idx) => (
+              {[...rowOneItems, ...rowOneItems, ...rowOneItems].map((item, idx) => (
                 <button
                   key={`${item.word}-${idx}`}
                   type="button"
-                  onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
-                  onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  onMouseEnter={() => setSelectedNote({ row: 1, idx: idx % rowOneItems.length })}
+                  onFocus={() => setSelectedNote({ row: 1, idx: idx % rowOneItems.length })}
                   className={`cursor-grab font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] active:cursor-grabbing focus-visible:outline-none ${
                     item.filled
                       ? 'text-moss-700 hover:text-moss-900'
@@ -287,12 +281,12 @@ export function ValuesSection() {
               ref={rowTwoRef}
               className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
             >
-              {[...VALUES_ROW_TWO, ...VALUES_ROW_TWO, ...VALUES_ROW_TWO].map((item, idx) => (
+              {[...rowTwoItems, ...rowTwoItems, ...rowTwoItems].map((item, idx) => (
                 <button
                   key={`${item.word}-${idx}`}
                   type="button"
-                  onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
-                  onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  onMouseEnter={() => setSelectedNote({ row: 2, idx: idx % rowTwoItems.length })}
+                  onFocus={() => setSelectedNote({ row: 2, idx: idx % rowTwoItems.length })}
                   className={`cursor-grab font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] active:cursor-grabbing focus-visible:outline-none ${
                     item.filled
                       ? 'italic text-earth-500 hover:text-earth-700'

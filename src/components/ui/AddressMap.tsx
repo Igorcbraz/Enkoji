@@ -5,6 +5,7 @@ import { AnimatePresence, m } from 'motion/react'
 import { useState } from 'react'
 
 import { SITE } from '@/data/site'
+import { useI18n } from '@/i18n'
 import { cn } from '@/lib/cn'
 
 interface AddressMapProps {
@@ -16,6 +17,7 @@ interface AddressMapProps {
  * with smooth AnimatePresence dissolve transition.
  */
 export function AddressMap({ className }: AddressMapProps) {
+  const { dict } = useI18n()
   const [mapLoaded, setMapLoaded] = useState(false)
 
   return (
@@ -36,7 +38,7 @@ export function AddressMap({ className }: AddressMapProps) {
             className="relative h-full w-full"
           >
             <iframe
-              title="Mapa de localização do Templo Enkoji em Itapecerica da Serra"
+              title={dict.community.map.iframeTitle}
               src={SITE.googleMapsEmbedUrl}
               className="h-full w-full border-0"
               allowFullScreen
@@ -49,7 +51,7 @@ export function AddressMap({ className }: AddressMapProps) {
               className="absolute top-4 right-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-washi/92 px-4 py-2 text-[11px] font-medium tracking-[0.14em] text-moss-800 uppercase shadow-lg backdrop-blur-md transition hover:bg-washi"
             >
               <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Recolher mapa</span>
+              <span>{dict.community.map.collapseMap}</span>
             </button>
           </m.div>
         ) : (
@@ -108,7 +110,7 @@ export function AddressMap({ className }: AddressMapProps) {
 
             <div className="relative z-10 space-y-2">
               <p className="text-[11px] font-medium tracking-[0.22em] text-moss-600 uppercase">
-                Vale dos Templos · Mata Atlântica
+                {dict.community.map.eyebrow}
               </p>
               <h3 className="font-display text-3xl font-light text-moss-900 sm:text-4xl">
                 {SITE.address.street}
@@ -121,10 +123,10 @@ export function AddressMap({ className }: AddressMapProps) {
             <button
               type="button"
               onClick={() => setMapLoaded(true)}
-              data-cursor="MAPA"
+              data-cursor={dict.community.map.cursorMap}
               className="relative z-10 mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full bg-washi/85 px-6 py-2.5 text-xs font-medium tracking-[0.18em] text-moss-800 uppercase shadow-xs transition duration-300 hover:-translate-y-0.5 hover:bg-moss-700 hover:text-washi focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
             >
-              <span>Abrir mapa interativo</span>
+              <span>{dict.community.map.openMap}</span>
             </button>
           </m.div>
         )}

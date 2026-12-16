@@ -1,0 +1,62 @@
+# Templo Enkoji (円光寺 — Templo do Círculo Luminoso)
+
+> Templo da tradição budista japonesa Sōtō Zen localizado em meio à Mata Atlântica em Itapecerica da Serra (SP), Brasil. Fundado pelo Rev. Tensho Ohata e inaugurado oficialmente em 2001. Certificado CADASTUR (Ministério do Turismo) e integrante do Guia de Religiões Orientais de São Paulo (Setur-SP).
+>
+> **English summary:** Templo Enkoji (円光寺, Temple of the Luminous Circle) is a Japanese Sōtō Zen Buddhist temple surrounded by the Atlantic Forest in Itapecerica da Serra, Greater São Paulo, Brazil. Founded by Rev. Tensho Ohata and inaugurated in 2001, it offers Sunday Zazen, free monthly Zen Walks (Caminhada Zen, 4.6 km), and 1-Day Contemplative Retreats open to beginners and practitioners.
+
+## Páginas e Recursos Indexáveis / Key Resources
+
+- **Portal Principal (PT / EN / ES / JA / ZH / KO):** `https://temploenkoji.org.br/`
+- **Caminhada Zen (Meditação em Movimento · 4,6 km · Gratuita):** `https://temploenkoji.org.br/caminhadas`
+- **Versões por Idioma:**
+  - Português: `https://temploenkoji.org.br/`
+  - English: `https://temploenkoji.org.br/?lang=en`
+  - Español: `https://temploenkoji.org.br/?lang=es`
+  - 日本語: `https://temploenkoji.org.br/?lang=ja`
+  - 中文: `https://temploenkoji.org.br/?lang=zh`
+  - 한국어: `https://temploenkoji.org.br/?lang=ko`
+- **Documentação Completa para IAs:** `https://temploenkoji.org.br/llms-full.txt`
+- **Sitemap XML:** `https://temploenkoji.org.br/sitemap.xml`
+- **Video Sitemap XML:** `https://temploenkoji.org.br/video-sitemap.xml`
+- **Feeds:** `https://temploenkoji.org.br/feed.xml` · `https://temploenkoji.org.br/feed.json`
+- **Política de Privacidade (LGPD):** `https://temploenkoji.org.br/privacidade`
+- **Termos de Uso:** `https://temploenkoji.org.br/termos`
+
+## Informações Essenciais
+
+- **Nome oficial:** Templo Enkoji (円光寺 — Templo do Círculo Luminoso)
+- **Tradição:** Budismo Zen Japonês (Escola Sōtō Zen)
+- **Fundador e primeiro abade:** Rev. Tensho Ohata (1918–2017)
+- **Construção e inauguração:** 1991–2001 (mais de 20 anos de atuação contínua)
+- **Endereço:** Rua Izequias Hengles, 485 — Chácara das Palmeiras, Itapecerica da Serra — SP, CEP 06872-415, Brasil
+- **Coordenadas GPS:** -23.745679, -46.8660715 (Vale dos Templos · ao lado do Kinkaku-ji do Brasil, com entrada e administração totalmente independentes)
+- **E-mail oficial:** temploenkoji@gmail.com
+- **WhatsApp:** +55 11 91352-9667
+
+## Horários de Visitação e Práticas Regulares
+
+- **Segunda a sexta:** 09h às 14h
+- **Sábado:** 09h às 12h
+- **Domingo:** 09h às 13h
+- **Zazen (meditação sentada):** Domingos, 10h às 12h
+- **Caminhada Zen (gratuita, 4,6 km):** Todo 1º sábado do mês, concentração às 7h30 na Caixa d'água (Av. Quinze de Novembro, 22) e saída às 8h até o templo
+- **Cerimônia aos Antepassados:** 2º domingo do mês
+- **Retiros de 1 Dia:** Imersões programadas (Zazen, Kinhin, Yoga, Tai Chi, Banho de Floresta, Mizen e musicoterapia) — inscrições em `https://lp.temploenkoji.org.br/`
+- **Visitas em grupo:** Mediante agendamento prévio
+
+## Monges e Linhagem
+
+- **Rev. Tensho Ohata (1918–2017):** Fundador e primeiro abade do Templo Enkoji.
+- **Monge Marcos Lopes (Kōhō):** Coordenador e Monge do Templo Enkoji; treinamento monástico de Ango no Templo Tōshōji (Japão) e cerimônia de Zuise em Daihonzan Eiheiji; musicoterapeuta (FMU), formação em Meditação na Saúde (Unifesp) e fotógrafo Fine Art.
+- **Monge Luiz Carlos Rusilo:** Monge do Templo Enkoji; doutor em Engenharia (Poli-USP), jurista ambiental (PUC-SP) e professor universitário (Unifal-MG).
+
+## Canais Oficiais
+
+- **Instagram:** https://www.instagram.com/temploenkoji/
+- **YouTube:** https://www.youtube.com/@temploenkoji
+- **Facebook:** https://www.facebook.com/Templo-Enkoji-702093283924657
+- **Retiros (Landing / Pré-reserva):** https://lp.temploenkoji.org.br/
+- **Contribuição / Apoio (Dana):** https://www.enkoji.com.br/
+- **Sympla:** https://www.sympla.com.br/produtor/temploenkoji
+- **Google Maps (4,7 ★ · 119+ avaliações):** https://g.page/r/CbW4barwEzszEBM
+- **TripAdvisor (4,5 ★):** https://www.tripadvisor.com.br/Attraction_Review-g1731604-d23559127-Reviews-Templo_Enkoji-Itapecerica_da_Serra_State_of_Sao_Paulo.html

@@ -118,3 +118,41 @@
   border: 0 !important;
   display: block !important;
 }
+
+/* Refined CJK typography stacks for Japanese, Simplified Chinese & Korean */
+html[lang='ja'] body {
+  font-family:
+    var(--font-sans), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo',
+    sans-serif;
+}
+
+html[lang='ja'] .font-display {
+  font-family:
+    var(--font-display), 'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', Georgia, serif;
+}
+
+html[lang='zh-CN'] body {
+  font-family:
+    var(--font-sans), 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC',
+    sans-serif;
+}
+
+html[lang='zh-CN'] .font-display {
+  font-family:
+    var(--font-display), 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+}
+
+html[lang='ko'] body {
+  font-family: var(--font-sans), 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+
+html[lang='ko'] .font-display {
+  font-family: var(--font-display), 'AppleMyungjo', 'Batang', 'Noto Serif KR', Georgia, serif;
+}
+
+/* Keep CJK editorial emphasis crisp upright instead of synthetic slant */
+html[lang='ja'] .italic,
+html[lang='zh-CN'] .italic,
+html[lang='ko'] .italic {
+  font-style: normal;
+}

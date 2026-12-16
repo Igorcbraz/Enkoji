@@ -14,6 +14,7 @@ import {
   CAMINHADA_ROUTE_POINTS,
   CAMINHADA_ROUTE_SVG_PATH,
 } from '@/data/caminhadaRoute'
+import { useI18n } from '@/i18n'
 
 function interpolateRouteByMeters(targetM: number): { x: number; y: number } {
   const pts = CAMINHADA_ROUTE_POINTS
@@ -68,6 +69,7 @@ function interpolateElevationByMeters(targetM: number): { x: number; y: number; 
  * Speed is strictly proportional to real cumulative distance (`cumulative_m`).
  */
 export function CaminhadaHeroArtwork() {
+  const { dict, locale } = useI18n()
   const [walking, setWalking] = useState(true)
   const [progress, setProgress] = useState(0)
 
@@ -107,7 +109,10 @@ export function CaminhadaHeroArtwork() {
   const currentMeters = progress * CAMINHADA_ROUTE_META.totalMeters
   const walker = interpolateRouteByMeters(currentMeters)
   const elevSample = interpolateElevationByMeters(currentMeters)
-  const kmDisplay = (currentMeters / 1000).toFixed(1).replace('.', ',')
+  const formatDecimal = (val: number) =>
+    locale === 'pt' || locale === 'es' ? val.toFixed(1).replace('.', ',') : val.toFixed(1)
+  const kmDisplay = formatDecimal(currentMeters / 1000)
+  const totalKmDisplay = `${formatDecimal(CAMINHADA_ROUTE_META.distanceKm)} km`
 
   const origin = CAMINHADA_LANDMARKS[0]!
   const destination = CAMINHADA_LANDMARKS[CAMINHADA_LANDMARKS.length - 1]!
@@ -126,7 +131,7 @@ export function CaminhadaHeroArtwork() {
           viewBox="0 0 460 520"
           fill="none"
           role="img"
-          aria-label="Mapa topográfico animado com o traçado GPS real de 4,6 km da Caminhada Zen, da Caixa d'água no centro de Itapecerica da Serra até o Templo Enkoji"
+          aria-label={dict.caminhadas.heroMap.svgAria}
           className="relative z-10 h-auto w-full overflow-visible"
         >
           {/* Subtle Topographic Elevation Contours of the Serra */}
@@ -261,6 +266,7 @@ export function CaminhadaHeroArtwork() {
             const isEndpoint = lm.id === origin.id || isDestination
             const labelX = lm.side === 'left' ? lm.x - 14 : lm.x + 14
             const anchor = lm.side === 'left' ? 'end' : 'start'
+            const localizedLm = dict.caminhadas.heroMap.landmarks[lm.id]
 
             return (
               <g key={lm.id}>
@@ -296,7 +302,7 @@ export function CaminhadaHeroArtwork() {
                         : 'fill-ink-muted opacity-75'
                   }`}
                 >
-                  {lm.label}
+                  {localizedLm?.label ?? lm.label}
                 </text>
                 <text
                   x={labelX}
@@ -306,7 +312,9 @@ export function CaminhadaHeroArtwork() {
                     isDestination && arrived ? 'fill-[#3D7234] font-medium' : 'fill-ink-muted'
                   }`}
                 >
-                  {isDestination && arrived ? 'Chegada ao Templo · 4,6 km' : lm.sub}
+                  {isDestination && arrived
+                    ? dict.caminhadas.heroMap.arrivedSub
+                    : (localizedLm?.sub ?? lm.sub)}
                 </text>
               </g>
             )
@@ -335,7 +343,7 @@ export function CaminhadaHeroArtwork() {
           <span className="inline-flex items-center gap-1.5 font-sans font-semibold tabular-nums text-moss-800">
             <Footprints className="h-3.5 w-3.5 text-moss-600" aria-hidden="true" />
             <span>
-              {kmDisplay} / {CAMINHADA_ROUTE_META.distanceDisplay}
+              {kmDisplay} / {totalKmDisplay}
             </span>
           </span>
 
@@ -353,7 +361,7 @@ export function CaminhadaHeroArtwork() {
           <svg
             viewBox="4 10 352 62"
             fill="none"
-            aria-label="Perfil real de altimetria da Caminhada Zen, de 919 metros na Caixa d'água até 828 metros no Templo Enkoji"
+            aria-label={dict.caminhadas.heroMap.elevSvgAria}
             className="h-auto w-full overflow-visible"
           >
             <defs>
@@ -395,13 +403,6 @@ export function CaminhadaHeroArtwork() {
           <button
             type="button"
             onClick={handleToggleRoute}
-            aria-label={
-              arrived
-                ? 'Rever percurso completo'
-                : walking
-                  ? 'Pausar animação da rota'
-                  : 'Continuar animação da rota'
-            }
             className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-medium tracking-[0.1em] uppercase transition sm:px-3.5 sm:tracking-[0.12em] ${
               arrived
                 ? 'bg-[#46823A]/15 text-[#2F6327] hover:bg-[#46823A] hover:text-washi'
@@ -411,17 +412,17 @@ export function CaminhadaHeroArtwork() {
             {arrived ? (
               <>
                 <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Rever percurso</span>
+                <span>{dict.caminhadas.heroMap.replayBtn}</span>
               </>
             ) : walking ? (
               <>
                 <Pause className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Pausar rota</span>
+                <span>{dict.caminhadas.heroMap.pauseBtn}</span>
               </>
             ) : (
               <>
                 <Play className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Continuar rota</span>
+                <span>{dict.caminhadas.heroMap.resumeBtn}</span>
               </>
             )}
           </button>
@@ -432,7 +433,7 @@ export function CaminhadaHeroArtwork() {
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-medium tracking-[0.08em] text-moss-700 uppercase transition hover:text-moss-900 sm:gap-1.5 sm:tracking-[0.1em]"
           >
             <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Rota no Google Maps</span>
+            <span>{dict.caminhadas.heroMap.googleMapsLink}</span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </TrackedLink>
         </div>

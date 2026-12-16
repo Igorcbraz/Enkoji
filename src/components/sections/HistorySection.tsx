@@ -11,31 +11,10 @@ import { ParallaxFrame } from '@/components/motion/ParallaxFrame'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-
-const TIMELINE_BEATS = [
-  {
-    year: '1918',
-    title: 'Origens no Japão',
-    text: 'Nasce no Japão o Rev. Tensho Ohata — o mestre que atravessaria oceanos para plantar a tradição Zen na serra paulista.',
-  },
-  {
-    year: '1991',
-    title: 'O Chamado da Serra',
-    text: 'Iniciam-se as obras do Templo Enkoji junto ao Vale dos Templos, para acolher a comunidade nascida das atividades junto ao Kinkaku-ji.',
-  },
-  {
-    year: '2001',
-    title: 'Inauguração do Enkoji',
-    text: 'Após dez anos de construção silenciosa, o templo é inaugurado em cerimônia com autoridades locais e visitantes do Brasil e do Japão.',
-  },
-  {
-    year: 'Hoje',
-    title: 'Santuário Vivo',
-    text: 'Mais de duas décadas de meditação Zazen, retiros contemplativos e convivência harmônica com a Mata Atlântica.',
-  },
-] as const
+import { useI18n } from '@/i18n'
 
 export function HistorySection() {
+  const { dict } = useI18n()
   const timelineRef = useRef<HTMLDivElement | null>(null)
   const prefersReducedMotion = useReducedMotion()
 
@@ -134,19 +113,23 @@ export function HistorySection() {
         <div className="mx-auto max-w-3xl space-y-6 text-center">
           <Reveal variant="fadeInTop">
             <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-              Nossa História
+              {dict.history.eyebrow}
             </p>
           </Reveal>
 
           <h2 className="font-display text-4xl leading-[1.02] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-            <SplitTextReveal text="Uma década esculpida em" className="justify-center" />{' '}
+            <SplitTextReveal text={dict.history.titlePrefix} className="justify-center" />{' '}
             <span className="italic text-earth-500">
-              <SplitTextReveal text="silêncio e madeira" delay={0.14} className="justify-center" />
+              <SplitTextReveal
+                text={dict.history.titleItalic}
+                delay={0.14}
+                className="justify-center"
+              />
             </span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-justify text-sm leading-relaxed text-ink-soft sm:text-center sm:text-base sm:leading-7">
-            <BlurTextReveal text="Enkoji significa Templo do Círculo Luminoso — uma casa da tradição budista japonesa Zen construída ao longo de dez anos em harmonia com a serra." />
+            <BlurTextReveal text={dict.history.lead} />
           </p>
         </div>
 
@@ -165,7 +148,7 @@ export function HistorySection() {
           />
 
           <ol className="space-y-14 md:space-y-20">
-            {TIMELINE_BEATS.map((beat, index) => {
+            {dict.history.beats.map((beat, index) => {
               const isLeft = index % 2 === 0
 
               return (
@@ -205,7 +188,7 @@ export function HistorySection() {
                   </Reveal>
 
                   {/* Visual architectural accent paired with 1991 and 2001 milestones */}
-                  {beat.year === '1991' ? (
+                  {index === 1 ? (
                     <Reveal
                       variant="fadeIn"
                       delay={0.12}
@@ -217,7 +200,7 @@ export function HistorySection() {
                       >
                         <Image
                           src={altarCeremony}
-                          alt="Cerimônia no altar principal do Templo Enkoji"
+                          alt={dict.history.altAltar}
                           placeholder="blur"
                           sizes="(max-width: 1024px) 90vw, 36vw"
                           className="h-full w-full object-cover"
@@ -226,7 +209,7 @@ export function HistorySection() {
                     </Reveal>
                   ) : null}
 
-                  {beat.year === '2001' ? (
+                  {index === 2 ? (
                     <Reveal
                       variant="fadeIn"
                       delay={0.12}
@@ -238,7 +221,7 @@ export function HistorySection() {
                       >
                         <Image
                           src={templeFront}
-                          alt="Fachada principal do Templo Enkoji inaugurado em 2001 em meio à Mata Atlântica"
+                          alt={dict.history.altFront}
                           placeholder="blur"
                           sizes="(max-width: 1024px) 90vw, 40vw"
                           className="h-full w-full object-cover"

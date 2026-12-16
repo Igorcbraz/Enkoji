@@ -5,6 +5,8 @@ import { AnimatePresence, m } from 'motion/react'
 import Image, { type StaticImageData } from 'next/image'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
+import { useI18n } from '@/i18n'
+
 interface YTPlayer {
   playVideo: () => void
   pauseVideo: () => void
@@ -150,6 +152,7 @@ export function ZenVideoPlayer({
   localPlayingAspectClass,
   sizes = '(max-width: 1024px) 94vw, 82vw',
 }: ZenVideoPlayerProps) {
+  const { dict } = useI18n()
   const rawId = useId()
   const mountId = `zen-yt-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
 
@@ -548,8 +551,7 @@ export function ZenVideoPlayer({
           <button
             type="button"
             onClick={() => setStarted(true)}
-            data-cursor="ASSISTIR"
-            aria-label={`${ctaTitle} — iniciar vídeo`}
+            data-cursor={dict.videoPlayer.cursorWatch}
             className="group/btn absolute inset-0 z-20 flex cursor-pointer items-center justify-center p-4 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-washi"
           >
             <div className="flex max-w-[92%] items-center gap-3.5 rounded-full bg-washi/88 px-5 py-3.5 text-left shadow-[0_20px_60px_rgba(20,30,15,0.42)] ring-1 ring-washi/70 backdrop-blur-xl transition duration-300 group-hover/btn:scale-[1.03] group-hover/btn:bg-washi active:scale-95 sm:gap-4 sm:px-7 sm:py-4">
@@ -580,7 +582,7 @@ export function ZenVideoPlayer({
           <button
             type="button"
             onClick={handleSurfaceClick}
-            aria-label={isPlaying ? 'Alternar controles ou pausar vídeo' : 'Continuar vídeo'}
+            aria-label={isPlaying ? dict.videoPlayer.toggleOrPause : dict.videoPlayer.resumeVideo}
             className="absolute inset-0 z-20 cursor-pointer bg-transparent focus-visible:outline-none"
           />
 
@@ -602,7 +604,7 @@ export function ZenVideoPlayer({
                   className="mb-2 ml-auto w-40 rounded-2xl bg-moss-950/92 p-1.5 text-xs text-washi shadow-xl ring-1 ring-washi/15 backdrop-blur-xl"
                 >
                   <p className="px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] text-washi/60 uppercase">
-                    Qualidade
+                    {dict.videoPlayer.quality}
                   </p>
                   {availableQualities.map((q) => (
                     <button
@@ -611,7 +613,13 @@ export function ZenVideoPlayer({
                       onClick={() => handleQualityChange(q)}
                       className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition hover:bg-washi/12"
                     >
-                      <span>{QUALITY_LABELS[q] ?? q}</span>
+                      <span>
+                        {q === 'default'
+                          ? dict.videoPlayer.qualityAuto
+                          : q === 'highres'
+                            ? dict.videoPlayer.qualityMax
+                            : (QUALITY_LABELS[q] ?? q)}
+                      </span>
                       {currentQuality === q ? (
                         <Check className="h-3.5 w-3.5 text-moss-400" aria-hidden="true" />
                       ) : null}
@@ -626,7 +634,7 @@ export function ZenVideoPlayer({
               <button
                 type="button"
                 onClick={togglePlay}
-                aria-label={isPlaying ? 'Pausar' : 'Reproduzir'}
+                aria-label={isPlaying ? dict.videoPlayer.pause : dict.videoPlayer.play}
                 className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-washi/14 text-washi transition hover:bg-moss-500 sm:h-8 sm:w-8"
               >
                 {isPlaying ? (
@@ -644,7 +652,7 @@ export function ZenVideoPlayer({
                 <div
                   role="slider"
                   tabIndex={0}
-                  aria-label="Linha do tempo do vídeo"
+                  aria-label={dict.videoPlayer.timelineAria}
                   aria-valuemin={0}
                   aria-valuemax={Math.floor(duration)}
                   aria-valuenow={Math.floor(currentTime)}
@@ -679,7 +687,7 @@ export function ZenVideoPlayer({
               <button
                 type="button"
                 onClick={toggleMute}
-                aria-label={isMuted ? 'Ativar som' : 'Silenciar'}
+                aria-label={isMuted ? dict.videoPlayer.unmute : dict.videoPlayer.mute}
                 className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-washi/85 transition hover:bg-washi/14 hover:text-washi sm:h-8 sm:w-8"
               >
                 {isMuted ? (
@@ -696,7 +704,7 @@ export function ZenVideoPlayer({
                     setQualityMenuOpen((prev) => !prev)
                     setControlsVisible(true)
                   }}
-                  aria-label="Alterar qualidade do vídeo"
+                  aria-label={dict.videoPlayer.changeQuality}
                   aria-expanded={qualityMenuOpen}
                   className="flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-[10px] font-medium text-washi/85 transition hover:bg-washi/14 hover:text-washi sm:h-8 sm:px-2.5"
                 >
@@ -714,7 +722,9 @@ export function ZenVideoPlayer({
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                aria-label={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
+                aria-label={
+                  isFullscreen ? dict.videoPlayer.exitFullscreen : dict.videoPlayer.fullscreen
+                }
                 className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-washi/85 transition hover:bg-washi/14 hover:text-washi sm:h-8 sm:w-8"
               >
                 {isFullscreen ? (

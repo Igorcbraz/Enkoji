@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { type PointerEvent, useState } from 'react'
 
 import templeTwilight from '@/assets/images/carrousel1.jpg'
+import { useI18n } from '@/i18n'
 
 /**
  * Artisanal Japanese painted-canvas presentation for the Hero temple artwork:
@@ -14,6 +15,7 @@ import templeTwilight from '@/assets/images/carrousel1.jpg'
  * - Clean top edge (no upper strip), keeping the elegant lower silk bar & caption
  */
 export function HeroArtwork() {
+  const { dict } = useI18n()
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -76,11 +78,11 @@ export function HeroArtwork() {
           style={{ clipPath: 'url(#enkoji-painted-canvas)' }}
         />
 
-        {/* Main Brush-Painted Animated Image Reveal */}
+        {/* Main Brush-Painted Image — immediately visible on SSR for fast LCP, gentle scale settle */}
         <m.div
-          initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.4 }}
-          animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-          transition={{ duration: 1.15, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10"
         >
           <div
@@ -89,8 +91,9 @@ export function HeroArtwork() {
           >
             <Image
               src={templeTwilight}
-              alt="Templo Enkoji cercado pela Mata Atlântica de Itapecerica da Serra"
+              alt={dict.hero.artworkAlt}
               priority
+              fetchPriority="high"
               placeholder="blur"
               sizes="(max-width: 1024px) 92vw, 40vw"
               className="h-full w-full scale-[1.03] object-cover transition-transform duration-1000 ease-out hover:scale-[1.07]"
@@ -167,9 +170,9 @@ export function HeroArtwork() {
 
         {/* Lower artisan caption */}
         <div className="mt-5 flex items-center justify-between px-3 text-[11px] tracking-[0.18em] text-ink-muted uppercase">
-          <span>Vale dos Templos · Mata Atlântica</span>
+          <span>{dict.hero.artworkCaptionLeft}</span>
           <span className="font-display text-sm tracking-normal italic text-moss-700 normal-case">
-            Círculo Luminoso
+            {dict.hero.artworkCaptionRight}
           </span>
         </div>
       </div>

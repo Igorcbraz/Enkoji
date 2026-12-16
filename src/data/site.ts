@@ -49,5 +49,12 @@ export const SITE = {
     'Kinhin',
     'Mizen',
     'Mata Atlântica',
+    'Zen Buddhist Temple Brazil',
+    'Sōtō Zen São Paulo',
+    'Templo Budista Zen Brasil',
+    '円光寺',
+    'ブラジル曹洞宗禅寺',
+    '圆光寺 巴西禅寺',
+    '엔코지 사원 브라질 선원',
   ],
 } as const

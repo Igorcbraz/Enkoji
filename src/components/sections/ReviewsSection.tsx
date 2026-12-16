@@ -11,6 +11,7 @@ import { SocialIcon } from '@/components/ui/SocialIcons'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { EXTERNAL_LINKS } from '@/data/links'
 import { DEFAULT_RATING_SUMMARY, type TempleReview } from '@/data/reviews'
+import { formatTemplate, useI18n } from '@/i18n'
 
 interface ReviewsSectionProps {
   rating: number
@@ -27,119 +28,127 @@ function ReviewCard({
   onSelect: (review: TempleReview) => void
   wasDragged: () => boolean
 }) {
+  const { dict } = useI18n()
+  const localized = dict.reviews.items[review.id]
+  const text = localized?.text ?? review.text
+  const context = localized?.context ?? review.context
+  const relativeTime = localized?.relativeTime ?? review.relativeTime
   const photos = review.visitorPhotos ?? []
   const coverPhoto = photos[0] ?? null
 
   return (
-    <article
-      onClick={() => {
-        if (wasDragged()) return
-        onSelect(review)
-      }}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
+    <article className="group relative flex w-[290px] shrink-0 flex-col overflow-hidden rounded-[1.85rem] bg-washi-warm/74 shadow-[0_8px_28px_rgba(42,55,31,0.045)] ring-1 ring-moss-500/8 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-washi-warm/95 hover:shadow-[0_14px_38px_rgba(42,55,31,0.09)] sm:w-[360px]">
+      <div
+        onClick={() => {
+          if (wasDragged()) return
           onSelect(review)
-        }
-      }}
-      data-cursor="LER"
-      className="group relative flex w-[290px] shrink-0 cursor-pointer flex-col justify-between gap-4 overflow-hidden rounded-[1.85rem] bg-washi-warm/74 p-5 text-left shadow-[0_8px_28px_rgba(42,55,31,0.045)] ring-1 ring-moss-500/8 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-washi-warm/95 hover:shadow-[0_14px_38px_rgba(42,55,31,0.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 sm:w-[360px] sm:p-6"
-    >
-      {/* Subtle Zen quote watermark so text-only cards feel rich and balanced with zero empty voids */}
-      <Quote
-        aria-hidden="true"
-        className="pointer-events-none absolute right-5 bottom-4 h-12 w-12 text-moss-500/[0.06]"
-      />
+        }}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onSelect(review)
+          }
+        }}
+        data-cursor={dict.reviews.cursorRead}
+        className="flex h-full w-full cursor-pointer flex-col justify-between gap-4 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 sm:p-6"
+      >
+        {/* Subtle Zen quote watermark so text-only cards feel rich and balanced with zero empty voids */}
+        <Quote
+          aria-hidden="true"
+          className="pointer-events-none absolute right-5 bottom-4 h-12 w-12 text-moss-500/[0.06]"
+        />
 
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xl font-medium ${
-                review.tone === 'moss'
-                  ? 'bg-moss-600/14 text-moss-800'
-                  : 'bg-earth-600/14 text-earth-800'
-              }`}
-            >
-              {review.initial}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-moss-900">{review.author}</p>
-              <p className="truncate text-[11px] tracking-[0.04em] text-ink-muted">
-                {review.context}
-              </p>
-            </div>
-          </div>
-
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-washi/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-moss-700 uppercase">
-            <SocialIcon
-              id={review.source === 'TripAdvisor' ? 'tripadvisor' : 'google'}
-              className="h-3 w-3"
-            />
-            <span>{review.source}</span>
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <div
-            className="flex items-center gap-0.5 text-earth-500"
-            aria-label={`Avaliação ${review.rating} de 5 estrelas`}
-          >
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                className={`h-3.5 w-3.5 ${
-                  i < Math.round(review.rating)
-                    ? 'fill-earth-500 text-earth-500'
-                    : 'fill-transparent text-earth-300'
-                }`}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <span
                 aria-hidden="true"
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-xl font-medium ${
+                  review.tone === 'moss'
+                    ? 'bg-moss-600/14 text-moss-800'
+                    : 'bg-earth-600/14 text-earth-800'
+                }`}
+              >
+                {review.initial}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-moss-900">{review.author}</p>
+                <p className="truncate text-[11px] tracking-[0.04em] text-ink-muted">{context}</p>
+              </div>
+            </div>
+
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-washi/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-moss-700 uppercase">
+              <SocialIcon
+                id={review.source === 'TripAdvisor' ? 'tripadvisor' : 'google'}
+                className="h-3 w-3"
               />
-            ))}
+              <span>{review.source}</span>
+            </span>
           </div>
 
-          {review.photoCount ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-moss-500/8 px-2.5 py-0.5 text-[10px] font-medium text-moss-800">
-              <Camera className="h-3 w-3 text-moss-600" aria-hidden="true" />
-              <span>{review.photoCount} fotos no Google</span>
-            </span>
-          ) : (
-            <span className="text-[10px] tracking-[0.06em] text-ink-muted">
-              {review.relativeTime}
-            </span>
-          )}
+          <div className="flex items-center justify-between gap-2">
+            <div
+              className="flex items-center gap-0.5 text-earth-500"
+              aria-label={formatTemplate(dict.reviews.ratingAriaTemplate, {
+                rating: review.rating,
+              })}
+            >
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star
+                  key={i}
+                  className={`h-3.5 w-3.5 ${
+                    i < Math.round(review.rating)
+                      ? 'fill-earth-500 text-earth-500'
+                      : 'fill-transparent text-earth-300'
+                  }`}
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+
+            {review.photoCount ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-moss-500/8 px-2.5 py-0.5 text-[10px] font-medium text-moss-800">
+                <Camera className="h-3 w-3 text-moss-600" aria-hidden="true" />
+                <span>
+                  {review.photoCount} {dict.reviews.photosOnGoogleSuffix}
+                </span>
+              </span>
+            ) : (
+              <span className="text-[10px] tracking-[0.06em] text-ink-muted">{relativeTime}</span>
+            )}
+          </div>
+
+          <p className="relative z-10 line-clamp-4 text-sm leading-relaxed text-ink-soft">
+            “{text}”
+          </p>
         </div>
 
-        <p className="relative z-10 line-clamp-4 text-sm leading-relaxed text-ink-soft">
-          “{review.text}”
-        </p>
+        {/* Renders real visitor-uploaded photos when present */}
+        {coverPhoto ? (
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-washi-sage/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={coverPhoto.src}
+              alt={coverPhoto.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            {photos.length > 1 ? (
+              <span className="absolute right-2.5 bottom-2.5 rounded-full bg-moss-950/75 px-2.5 py-0.5 text-[10px] font-medium text-washi backdrop-blur-sm">
+                +{photos.length - 1} {dict.reviews.morePhotosSuffix}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-
-      {/* Renders real visitor-uploaded photos when present */}
-      {coverPhoto ? (
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-washi-sage/40">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={coverPhoto.src}
-            alt={coverPhoto.alt}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          {photos.length > 1 ? (
-            <span className="absolute right-2.5 bottom-2.5 rounded-full bg-moss-950/75 px-2.5 py-0.5 text-[10px] font-medium text-washi backdrop-blur-sm">
-              +{photos.length - 1} fotos
-            </span>
-          ) : null}
-        </div>
-      ) : null}
     </article>
   )
 }
 
 export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionProps) {
+  const { dict, locale } = useI18n()
   const sectionRef = useRef<HTMLElement>(null)
   const rowRefs = useRef<[HTMLDivElement | null, HTMLDivElement | null, HTMLDivElement | null]>([
     null,
@@ -208,6 +217,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
   // Gentle continuous auto-drift + scroll velocity boost + pointer drag on all 3 rows
   useEffect(() => {
     let rafId = 0
+    let isVisible = false
     let lastTime = performance.now()
     let lastScrollY = window.scrollY
     let scrollVelocity = 0
@@ -216,7 +226,9 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
       const nextY = window.scrollY
       const delta = nextY - lastScrollY
       lastScrollY = nextY
-      scrollVelocity = Math.max(-260, Math.min(260, scrollVelocity + delta * 1.15))
+      if (isVisible) {
+        scrollVelocity = Math.max(-260, Math.min(260, scrollVelocity + delta * 1.15))
+      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -226,6 +238,10 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
     const rowIndices: readonly [0, 1, 2] = [0, 1, 2]
 
     const animate = (now: number) => {
+      if (!isVisible) {
+        rafId = 0
+        return
+      }
       const dt = Math.min(0.05, (now - lastTime) / 1000)
       lastTime = now
 
@@ -264,9 +280,24 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
       rafId = window.requestAnimationFrame(animate)
     }
 
-    rafId = window.requestAnimationFrame(animate)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting)
+        if (nextVisible === isVisible) return
+        isVisible = nextVisible
+        if (isVisible && !rafId) {
+          lastTime = performance.now()
+          rafId = window.requestAnimationFrame(animate)
+        }
+      },
+      { rootMargin: '240px 0px' }
+    )
+
+    if (sectionRef.current) observer.observe(sectionRef.current)
+
     return () => {
-      window.cancelAnimationFrame(rafId)
+      observer.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
     }
   }, [])
@@ -305,6 +336,11 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
     dragStateRef.current = null
   }
 
+  const formatScore = (n: number) =>
+    locale === 'pt' || locale === 'es' ? n.toFixed(1).replace('.', ',') : n.toFixed(1)
+
+  const selectedLocalized = selectedReview ? dict.reviews.items[selectedReview.id] : undefined
+
   return (
     <section
       ref={sectionRef}
@@ -317,19 +353,19 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
           <div className="max-w-2xl space-y-4">
             <Reveal variant="fadeInTop">
               <p className="text-xs font-medium tracking-[0.24em] text-moss-600 uppercase">
-                Vozes da Sangha · Avaliações Reais
+                {dict.reviews.eyebrow}
               </p>
             </Reveal>
 
             <h2 className="font-display text-5xl leading-[0.98] font-light text-moss-800 sm:text-6xl lg:text-7xl">
-              <SplitTextReveal text="Quem cruza o portal," />{' '}
+              <SplitTextReveal text={dict.reviews.titlePrefix} />{' '}
               <span className="italic text-earth-500">
-                <SplitTextReveal text="leva o silêncio" delay={0.14} />
+                <SplitTextReveal text={dict.reviews.titleItalic} delay={0.14} />
               </span>
             </h2>
 
             <p className="max-w-xl text-justify text-sm leading-relaxed text-ink-soft sm:text-base">
-              <BlurTextReveal text="Relatos de visitantes e praticantes que viveram um dia de paz, natureza e meditação no Templo Enkoji. Arraste as faixas ou clique para ler." />
+              <BlurTextReveal text={dict.reviews.caption} />
             </p>
           </div>
 
@@ -338,12 +374,15 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
             <TrackedLink
               href={EXTERNAL_LINKS.track.maps}
               analyticsKey="reviews.google"
-              aria-label={`Ver ${reviewCount} avaliações (${rating.toFixed(1).replace('.', ',')} estrelas) no Google Maps`}
+              title={formatTemplate(dict.reviews.googleAriaTemplate, {
+                count: reviewCount,
+                rating: formatScore(rating),
+              })}
               className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-washi-sage/80 px-4 py-2.5 shadow-[0_10px_28px_rgba(42,55,31,0.06)] backdrop-blur-md transition hover:bg-washi-sage sm:gap-3 sm:px-5 sm:py-3"
             >
               <SocialIcon id="google" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
               <span className="font-sans text-lg leading-none font-semibold tracking-tight tabular-nums text-moss-800 sm:text-xl">
-                {rating.toFixed(1).replace('.', ',')}
+                {formatScore(rating)}
               </span>
               <div className="flex flex-col">
                 <div className="flex items-center gap-0.5 text-earth-500" aria-hidden="true">
@@ -354,8 +393,8 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                     />
                   ))}
                 </div>
-                <span className="hidden text-[11px] leading-tight text-ink-muted sm:inline">
-                  {reviewCount} avaliações no Google
+                <span className="sr-only sm:not-sr-only sm:text-[11px] sm:leading-tight sm:text-ink-muted">
+                  {reviewCount} {dict.reviews.googleCountSuffix}
                 </span>
               </div>
             </TrackedLink>
@@ -363,19 +402,21 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
             <TrackedLink
               href={EXTERNAL_LINKS.socialMedia.tripadvisor}
               analyticsKey="reviews.tripadvisor"
-              aria-label={`Ver avaliações do Templo Enkoji no TripAdvisor (${DEFAULT_RATING_SUMMARY.tripadvisorRating.toFixed(1).replace('.', ',')} de 5)`}
+              title={formatTemplate(dict.reviews.tripadvisorAriaTemplate, {
+                rating: formatScore(DEFAULT_RATING_SUMMARY.tripadvisorRating),
+              })}
               className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-washi/90 px-4 py-2.5 text-moss-800 ring-1 ring-moss-500/15 transition hover:bg-moss-600 hover:text-washi sm:gap-2.5 sm:px-5 sm:py-3"
             >
               <SocialIcon id="tripadvisor" className="h-5 w-5 shrink-0" />
               <span className="font-sans text-lg leading-none font-semibold tabular-nums sm:text-xl">
-                {DEFAULT_RATING_SUMMARY.tripadvisorRating.toFixed(1).replace('.', ',')}
+                {formatScore(DEFAULT_RATING_SUMMARY.tripadvisorRating)}
               </span>
-              <div className="hidden flex-col text-left sm:flex">
+              <div className="sr-only sm:not-sr-only sm:flex sm:flex-col sm:text-left">
                 <span className="text-[11px] leading-tight font-medium tracking-[0.08em] uppercase">
                   TripAdvisor
                 </span>
                 <span className="text-[10px] leading-tight text-ink-muted group-hover:text-washi/80">
-                  {DEFAULT_RATING_SUMMARY.tripadvisorCount} avaliações
+                  {DEFAULT_RATING_SUMMARY.tripadvisorCount} {dict.reviews.tripadvisorCountSuffix}
                 </span>
               </div>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -431,7 +472,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
           <m.div
             role="dialog"
             aria-modal="true"
-            aria-label={`Avaliação completa de ${selectedReview.author}`}
+            aria-label={`${dict.reviews.modalAriaPrefix} ${selectedReview.author}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -450,7 +491,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
               <button
                 type="button"
                 onClick={() => setSelectedReview(null)}
-                aria-label="Fechar avaliação"
+                aria-label={dict.reviews.modalCloseAria}
                 className="absolute top-5 right-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-moss-500/10 text-moss-800 transition hover:bg-moss-500/20"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -470,7 +511,8 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                   <div>
                     <p className="font-medium text-moss-900">{selectedReview.author}</p>
                     <p className="text-xs text-ink-muted">
-                      {selectedReview.context} · {selectedReview.source}
+                      {selectedLocalized?.context ?? selectedReview.context} ·{' '}
+                      {selectedReview.source}
                     </p>
                   </div>
                 </div>
@@ -495,7 +537,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                                 (prev) => (prev - 1 + selectedPhotos.length) % selectedPhotos.length
                               )
                             }
-                            aria-label="Foto anterior"
+                            aria-label={dict.reviews.modalPrevPhoto}
                             className="absolute top-1/2 left-3 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-washi/90 text-moss-900 shadow-md backdrop-blur-sm transition hover:bg-washi"
                           >
                             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -506,7 +548,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                             onClick={() =>
                               setActivePhotoIndex((prev) => (prev + 1) % selectedPhotos.length)
                             }
-                            aria-label="Próxima foto"
+                            aria-label={dict.reviews.modalNextPhoto}
                             className="absolute top-1/2 right-3 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-washi/90 text-moss-900 shadow-md backdrop-blur-sm transition hover:bg-washi"
                           >
                             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -528,7 +570,7 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                 </div>
 
                 <p className="text-justify text-base leading-relaxed text-ink-soft">
-                  “{selectedReview.text}”
+                  “{selectedLocalized?.text ?? selectedReview.text}”
                 </p>
 
                 <div className="pt-2">
@@ -544,8 +586,13 @@ export function ReviewsSection({ rating, reviewCount, reviews }: ReviewsSectionP
                     <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
                       {selectedReview.photoCount
-                        ? `Ver as ${selectedReview.photoCount} fotos do visitante no ${selectedReview.source}`
-                        : `Ver avaliação original no ${selectedReview.source}`}
+                        ? formatTemplate(dict.reviews.modalViewPhotosTemplate, {
+                            count: selectedReview.photoCount,
+                            source: selectedReview.source,
+                          })
+                        : formatTemplate(dict.reviews.modalViewOriginalTemplate, {
+                            source: selectedReview.source,
+                          })}
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </TrackedLink>

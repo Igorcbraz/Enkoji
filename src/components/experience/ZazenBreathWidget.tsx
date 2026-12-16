@@ -4,6 +4,8 @@ import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import { m } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { useI18n } from '@/i18n'
+
 type BreathPhase = 'idle' | 'inhale' | 'hold' | 'exhale' | 'complete'
 
 const TOTAL_SESSION_SECONDS = 60 // Exact 1-minute guided stillness (5 cycles x 12s)
@@ -72,6 +74,7 @@ const PROGRESS_RADIUS = 152
 const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS
 
 export function ZazenBreathWidget() {
+  const { dict } = useI18n()
   const [isRunning, setIsRunning] = useState(false)
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const [soundEnabled, setSoundEnabled] = useState(false)
@@ -327,7 +330,7 @@ export function ZazenBreathWidget() {
         <div className="flex flex-col items-center gap-1 text-center" aria-live="polite">
           <div className="flex items-baseline gap-3">
             <span className="font-display text-3xl font-light italic text-moss-800 sm:text-4xl">
-              {active.whisper}
+              {dict.buddhism.breath[phase]}
             </span>
             {phaseSecondsLeft > 0 ? (
               <span className="text-sm font-light text-earth-500 tabular-nums">
@@ -336,7 +339,9 @@ export function ZazenBreathWidget() {
             ) : null}
           </div>
           <span className="text-[11px] tracking-[0.2em] text-ink-muted tabular-nums uppercase">
-            {isComplete ? '1:00 completo' : `${formattedClock} restantes`}
+            {isComplete
+              ? dict.buddhism.breath.completeClock
+              : `${formattedClock} ${dict.buddhism.breath.remainingSuffix}`}
           </span>
         </div>
 
@@ -345,29 +350,26 @@ export function ZazenBreathWidget() {
             type="button"
             onClick={handleToggle}
             data-cursor="ZAZEN"
-            aria-label={
-              isComplete
-                ? 'Repetir um minuto de silêncio'
-                : isRunning
-                  ? 'Pausar respiração guiada'
-                  : 'Iniciar um minuto de silêncio'
-            }
             className="inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-moss-600 px-7 text-xs font-medium tracking-[0.18em] text-washi uppercase shadow-[0_14px_34px_rgba(80,100,60,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-moss-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
           >
             {isComplete ? (
               <>
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Repetir 1 min</span>
+                <span>{dict.buddhism.breath.repeatBtn}</span>
               </>
             ) : isRunning ? (
               <>
                 <Pause className="h-4 w-4" aria-hidden="true" />
-                <span>Pausar</span>
+                <span>{dict.buddhism.breath.pauseBtn}</span>
               </>
             ) : (
               <>
                 <Play className="h-4 w-4" aria-hidden="true" />
-                <span>{elapsedSeconds === 0 ? 'Iniciar silêncio' : 'Retomar'}</span>
+                <span>
+                  {elapsedSeconds === 0
+                    ? dict.buddhism.breath.startBtn
+                    : dict.buddhism.breath.resumeBtn}
+                </span>
               </>
             )}
           </button>
@@ -376,7 +378,7 @@ export function ZazenBreathWidget() {
             <button
               type="button"
               onClick={handleReset}
-              aria-label="Reiniciar contador de um minuto"
+              aria-label={dict.buddhism.breath.ariaReset}
               className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-moss-500/10 text-moss-700 transition hover:bg-moss-500/20"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -387,7 +389,9 @@ export function ZazenBreathWidget() {
             type="button"
             onClick={() => setSoundEnabled((prev) => !prev)}
             aria-pressed={soundEnabled}
-            aria-label={soundEnabled ? 'Silenciar sino Zen' : 'Ativar sino Zen suave'}
+            aria-label={
+              soundEnabled ? dict.buddhism.breath.ariaMuteBell : dict.buddhism.breath.ariaEnableBell
+            }
             className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-moss-500/10 text-moss-700 transition hover:bg-moss-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600"
           >
             {soundEnabled ? (

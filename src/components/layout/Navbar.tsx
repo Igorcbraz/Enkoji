@@ -20,11 +20,12 @@ import { type MouseEvent, useEffect, useState } from 'react'
 
 import { ContributionModal } from '@/components/ui/ContributionModal'
 import { EnkojiLogo } from '@/components/ui/EnkojiLogo'
+import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { SocialIcon } from '@/components/ui/SocialIcons'
 import { TrackedLink } from '@/components/ui/TrackedLink'
-import { NAV_ITEMS } from '@/data/content'
 import { EXTERNAL_LINKS } from '@/data/links'
+import { useI18n } from '@/i18n'
 import { smoothScrollToHash } from '@/lib/smoothScroll'
 
 function renderMobileNavIcon(href: string) {
@@ -45,10 +46,20 @@ function renderMobileNavIcon(href: string) {
 }
 
 export function Navbar() {
+  const { dict } = useI18n()
   const [isOpen, setIsOpen] = useState(false)
   const [mobileRoutesOpen, setMobileRoutesOpen] = useState(false)
   const [contributionOpen, setContributionOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+  const navItems = [
+    { href: '#infos', label: dict.nav.visit },
+    { href: '/caminhadas', label: dict.nav.caminhada },
+    { href: '#retiros', label: dict.nav.retreats },
+    { href: '#gallery', label: dict.nav.gallery },
+    { href: '#reviews', label: dict.nav.reviews },
+    { href: '#faq', label: dict.nav.faq },
+  ] as const
 
   useEffect(() => {
     const onScroll = () => {
@@ -96,27 +107,27 @@ export function Navbar() {
         }`}
       >
         <nav
-          aria-label="Navegação principal"
+          aria-label={dict.nav.ariaMain}
           className={`mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
             scrolled
-              ? 'h-16 max-w-5xl rounded-full bg-washi/86 px-6 shadow-[0_8px_36px_rgba(42,55,31,0.08)] backdrop-blur-xl sm:px-8'
+              ? 'h-16 max-w-6xl rounded-full bg-washi/86 px-5 shadow-[0_8px_36px_rgba(42,55,31,0.08)] backdrop-blur-xl sm:px-7'
               : 'h-24 max-w-screen-2xl bg-transparent px-6 sm:px-12'
           }`}
         >
           <Link
             href="/"
             onClick={(event) => handleAnchorClick(event, '#')}
-            aria-label="Templo Enkoji — Voltar ao início"
+            aria-label={dict.nav.ariaHome}
             className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
           >
             <EnkojiLogo priority className={scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'} />
           </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex">
-            {NAV_ITEMS.map((item) => {
+          <ul className="hidden items-center gap-5 xl:gap-7 lg:flex">
+            {navItems.map((item) => {
               const isRoute = item.href.startsWith('/')
               const linkClasses =
-                'group relative py-1 text-[13px] font-medium tracking-[0.06em] whitespace-nowrap text-moss-800/85 transition-colors hover:text-moss-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600'
+                'group relative py-1 text-[13px] font-medium tracking-[0.05em] whitespace-nowrap text-moss-800/85 transition-colors hover:text-moss-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600'
 
               return (
                 <li key={item.href}>
@@ -153,14 +164,17 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Single responsive Flat Language Select directly to the left of Contribuição */}
+            <LanguageSelector />
+
             <button
               type="button"
               onClick={() => setContributionOpen(true)}
-              data-cursor="APOIAR"
-              className="hidden cursor-pointer rounded-full bg-moss-600/95 px-5 py-2 text-xs font-medium tracking-[0.12em] text-washi transition duration-300 hover:bg-moss-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 lg:inline-flex"
+              data-cursor={dict.nav.cursorSupport}
+              className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-full bg-moss-600/95 px-5 py-2 text-xs font-medium tracking-[0.12em] text-washi transition duration-300 hover:bg-moss-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 lg:inline-flex"
             >
-              Contribuição
+              {dict.nav.contribution}
             </button>
 
             <button
@@ -168,7 +182,7 @@ export function Navbar() {
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation-menu"
-              aria-label={isOpen ? 'Fechar menu principal' : 'Abrir menu principal'}
+              aria-label={isOpen ? dict.nav.closeMenu : dict.nav.openMenu}
               className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-moss-500/12 text-moss-700 transition hover:bg-moss-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 lg:hidden"
             >
               {isOpen ? (
@@ -192,7 +206,7 @@ export function Navbar() {
               className="mx-auto mt-3 max-w-5xl origin-top rounded-3xl bg-washi/96 p-5 shadow-[0_24px_60px_rgba(42,55,31,0.14)] ring-1 ring-moss-500/10 backdrop-blur-2xl lg:hidden"
             >
               <ul className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item, idx) => {
+                {navItems.map((item, idx) => {
                   const isRoute = item.href.startsWith('/')
                   const itemClasses =
                     'flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 font-display text-2xl font-light text-moss-800 transition hover:bg-moss-500/10'
@@ -248,11 +262,11 @@ export function Navbar() {
                     aria-expanded={mobileRoutesOpen}
                     className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-earth-600/90 px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-earth-700"
                   >
-                    <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Como chegar</span>
+                    <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{dict.nav.directions}</span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${
                         mobileRoutesOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -267,8 +281,8 @@ export function Navbar() {
                     }}
                     className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-moss-600 px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-moss-700"
                   >
-                    <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Contribuição</span>
+                    <HeartHandshake className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{dict.nav.contribution}</span>
                   </button>
                 </div>
 
