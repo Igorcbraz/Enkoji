@@ -21,8 +21,13 @@ import { TempleStatusBadge } from '@/components/ui/TempleStatusBadge'
 import { TrackedLink } from '@/components/ui/TrackedLink'
 import { VISIT_CONTENT } from '@/data/content'
 import { EXTERNAL_LINKS } from '@/data/links'
+import { SITE } from '@/data/site'
 
-export function VisitSection() {
+interface VisitSectionProps {
+  syncedWithGoogle?: boolean
+}
+
+export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
   const [routesOpen, setRoutesOpen] = useState(false)
 
   const scheduleCard = VISIT_CONTENT.cards[0]
@@ -159,6 +164,7 @@ export function VisitSection() {
 
             <p className="text-justify text-xs leading-relaxed text-ink-muted">
               {VISIT_CONTENT.scheduleNote}
+              {syncedWithGoogle ? ' Horários sincronizados com o perfil oficial no Google.' : ''}
             </p>
           </Reveal>
         </div>
@@ -272,8 +278,8 @@ export function VisitSection() {
               <div className="flex items-start gap-2.5 text-justify text-sm leading-relaxed text-ink-soft sm:text-[15px] sm:leading-7">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-earth-600" aria-hidden="true" />
                 <p>
-                  R. Izequias Hengles — Itapecerica da Serra, SP. Ao lado do Kinkaku-ji do Brasil,
-                  em meio à Mata Atlântica.
+                  {SITE.address.formatted} ({SITE.address.reference}).{' '}
+                  {SITE.address.independenceNote}
                 </p>
               </div>
             </div>

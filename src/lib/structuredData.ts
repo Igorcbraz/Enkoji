@@ -1,4 +1,6 @@
+import { FAQ_CONTENT } from '@/data/faq'
 import { EXTERNAL_LINKS } from '@/data/links'
+import { DEFAULT_RATING_SUMMARY } from '@/data/reviews'
 import { SITE } from '@/data/site'
 
 export function buildStructuredData() {
@@ -24,7 +26,7 @@ export function buildStructuredData() {
       },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: SITE.address.street,
+        streetAddress: `${SITE.address.street} — ${SITE.address.neighborhood}`,
         addressLocality: SITE.address.city,
         addressRegion: SITE.address.region,
         addressCountry: SITE.address.country,
@@ -33,6 +35,13 @@ export function buildStructuredData() {
         '@type': 'GeoCoordinates',
         latitude: SITE.geo.latitude,
         longitude: SITE.geo.longitude,
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: DEFAULT_RATING_SUMMARY.rating,
+        reviewCount: DEFAULT_RATING_SUMMARY.reviewCount,
+        bestRating: 5,
+        worstRating: 1,
       },
       openingHoursSpecification: [
         {
@@ -58,6 +67,7 @@ export function buildStructuredData() {
         EXTERNAL_LINKS.socialMedia.instagram,
         EXTERNAL_LINKS.socialMedia.facebook,
         EXTERNAL_LINKS.socialMedia.youtube,
+        EXTERNAL_LINKS.socialMedia.tripadvisor,
         EXTERNAL_LINKS.socialMedia.shop,
       ],
     },
@@ -72,6 +82,19 @@ export function buildStructuredData() {
       publisher: {
         '@id': templeId,
       },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
+      mainEntity: FAQ_CONTENT.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     },
   ]
 }

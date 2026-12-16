@@ -26,6 +26,23 @@ function PrincipleIllustration({ term }: { term: string }) {
     )
   }
 
+  if (term === 'Kinhin') {
+    return (
+      <svg viewBox="0 0 64 44" fill="none" aria-hidden="true" className="h-9 w-12 text-moss-600/75">
+        <path
+          d="M10 34C22 30 26 20 36 16C44 13 50 12 56 8"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeDasharray="3 5"
+        />
+        <circle cx="20" cy="28" r="2.6" fill="currentColor" opacity="0.65" />
+        <circle cx="34" cy="17" r="2.6" fill="currentColor" opacity="0.8" />
+        <circle cx="48" cy="11" r="2.2" fill="currentColor" opacity="0.55" />
+      </svg>
+    )
+  }
+
   if (term === 'Mizen') {
     return (
       <svg
@@ -157,11 +174,11 @@ export function BuddhismSection() {
               </p>
             </div>
 
-            {/* Japanese Kanji + Portuguese Captions + Zen Line Illustrations */}
+            {/* Japanese Kanji + Portuguese Captions + Zen Line Illustrations (2x2 balanced grid) */}
             <Reveal
               variant="fadeInBottom"
               delay={0.2}
-              className="grid grid-cols-1 gap-5 sm:grid-cols-3"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2"
             >
               {BUDDHISM_CONTENT.principles.map((item) => (
                 <div

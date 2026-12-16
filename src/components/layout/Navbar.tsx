@@ -15,8 +15,10 @@ import {
   X,
 } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
+import Link from 'next/link'
 import { type MouseEvent, useEffect, useState } from 'react'
 
+import { ContributionModal } from '@/components/ui/ContributionModal'
 import { EnkojiLogo } from '@/components/ui/EnkojiLogo'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { SocialIcon } from '@/components/ui/SocialIcons'
@@ -45,6 +47,7 @@ function renderMobileNavIcon(href: string) {
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [mobileRoutesOpen, setMobileRoutesOpen] = useState(false)
+  const [contributionOpen, setContributionOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -70,11 +73,17 @@ export function Navbar() {
   }, [])
 
   const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith('#')) {
+    if (!href.startsWith('#')) return
+
+    setIsOpen(false)
+    setMobileRoutesOpen(false)
+
+    if (window.location.pathname === '/') {
       event.preventDefault()
-      setIsOpen(false)
-      setMobileRoutesOpen(false)
       smoothScrollToHash(href)
+    } else {
+      event.preventDefault()
+      window.location.href = href === '#' ? '/' : `/${href}`
     }
   }
 
@@ -94,20 +103,20 @@ export function Navbar() {
               : 'h-24 max-w-screen-2xl bg-transparent px-6 sm:px-12'
           }`}
         >
-          <a
-            href="#"
+          <Link
+            href="/"
             onClick={(event) => handleAnchorClick(event, '#')}
             aria-label="Templo Enkoji — Voltar ao início"
             className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
           >
             <EnkojiLogo priority className={scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'} />
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-8 lg:flex">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   onClick={(event) => handleAnchorClick(event, item.href)}
                   className="group relative py-1 text-[13px] font-medium tracking-[0.08em] text-moss-800/85 transition-colors hover:text-moss-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
                 >
@@ -122,14 +131,14 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <TrackedLink
-              href={EXTERNAL_LINKS.socialMedia.shop}
-              analyticsKey="socialMedia.shop"
+            <button
+              type="button"
+              onClick={() => setContributionOpen(true)}
               data-cursor="APOIAR"
-              className="hidden rounded-full bg-moss-600/95 px-5 py-2 text-xs font-medium tracking-[0.12em] text-washi transition duration-300 hover:bg-moss-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 lg:inline-flex"
+              className="hidden cursor-pointer rounded-full bg-moss-600/95 px-5 py-2 text-xs font-medium tracking-[0.12em] text-washi transition duration-300 hover:bg-moss-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss-600 lg:inline-flex"
             >
               Contribuição
-            </TrackedLink>
+            </button>
 
             <button
               type="button"
@@ -172,7 +181,7 @@ export function Navbar() {
                     }}
                   >
                     <a
-                      href={item.href}
+                      href={`/${item.href}`}
                       onClick={(event) => handleAnchorClick(event, item.href)}
                       className="flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 font-display text-2xl font-light text-moss-800 transition hover:bg-moss-500/10"
                     >
@@ -204,15 +213,18 @@ export function Navbar() {
                     />
                   </button>
 
-                  <TrackedLink
-                    href={EXTERNAL_LINKS.socialMedia.shop}
-                    analyticsKey="socialMedia.shop"
-                    onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-moss-600 px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-moss-700"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false)
+                      setMobileRoutesOpen(false)
+                      setContributionOpen(true)
+                    }}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-moss-600 px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-washi uppercase transition hover:bg-moss-700"
                   >
                     <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Contribuição</span>
-                  </TrackedLink>
+                  </button>
                 </div>
 
                 <AnimatePresence initial={false}>
@@ -255,6 +267,8 @@ export function Navbar() {
           ) : null}
         </AnimatePresence>
       </header>
+
+      <ContributionModal open={contributionOpen} onClose={() => setContributionOpen(false)} />
     </>
   )
 }

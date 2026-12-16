@@ -57,7 +57,7 @@ export const VISIT_CONTENT = {
         { day: 'Sábado', hours: '09h às 12h' },
         { day: 'Domingo', hours: '09h às 13h' },
       ],
-      buttonLabel: 'Acessar cronograma',
+      buttonLabel: 'Ver programação',
       href: EXTERNAL_LINKS.schedule,
       analyticsKey: 'schedule',
       cursorLabel: 'AGENDA',
@@ -66,9 +66,9 @@ export const VISIT_CONTENT = {
       id: 'retreat',
       number: '02',
       icon: 'users',
-      title: 'Retiros & Mizen',
+      title: 'Retiros & Vivências',
       summary:
-        'Aprendizado, reflexão e reconexão profunda com a natureza e consigo mesmo. Vivencie a quietude do templo e a prática de Mizen.',
+        'Retiros de 1 dia abertos a iniciantes e praticantes: Zazen, Kinhin, Mindfulness, Mizen e musicoterapia com sinos tibetanos e taiko em meio à Mata Atlântica.',
       lines: [],
       buttonLabel: 'Conhecer retiros',
       href: EXTERNAL_LINKS.retreat,
@@ -81,8 +81,13 @@ export const VISIT_CONTENT = {
       icon: 'map-pin',
       title: 'Localização',
       summary:
-        'Situado na região do Vale dos Templos, ao lado do Kinkaku-ji do Brasil, imerso em Mata Atlântica preservada.',
-      lines: [{ day: 'Endereço', hours: 'R. Izequias Hengles · Itapecerica da Serra, SP' }],
+        'Situado na região do Vale dos Templos (Chácara das Palmeiras), ao lado do Kinkaku-ji do Brasil — com administração independente.',
+      lines: [
+        {
+          day: 'Endereço',
+          hours: 'R. Izequias Hengles, 1 · Itapecerica da Serra, SP',
+        },
+      ],
       buttonLabel: 'Encontrar rotas',
       href: EXTERNAL_LINKS.track.maps,
       analyticsKey: 'track.maps',
@@ -219,6 +224,11 @@ export const BUDDHISM_CONTENT = {
       meaning: 'Meditação sentada: postura estável, respiração natural e mente desperta.',
     },
     {
+      kanji: '経行',
+      term: 'Kinhin',
+      meaning: 'Caminhada meditativa consciente, integrando presença, passo e respiração.',
+    },
+    {
       kanji: '見禅',
       term: 'Mizen',
       meaning: 'Contemplação do instante presente em sintonia com a natureza e a arte.',
@@ -229,6 +239,66 @@ export const BUDDHISM_CONTENT = {
       meaning: 'O intervalo silencioso entre os pensamentos onde a clareza se revela.',
     },
   ],
+} as const
+
+export const RETREATS_CONTENT = {
+  id: 'retiros',
+  badge: 'Imersão na Mata Atlântica',
+  title: 'Retiros de um dia,',
+  titleItalic: 'presença inteira',
+  caption:
+    'Experiências guiadas pelos monges do Enkoji para iniciantes e praticantes que buscam desacelerar, reduzir o estresse e reconectar corpo e mente em meio à mata preservada.',
+  primaryCtaLabel: 'Ver datas e pré-reserva',
+  primaryCtaHref: EXTERNAL_LINKS.retreat,
+  secondaryCtaLabel: 'Entrar na lista de aviso (WhatsApp)',
+  secondaryCtaHref: EXTERNAL_LINKS.socialMedia.whatsappRetreats,
+  pillars: [
+    {
+      id: 'zazen-kinhin',
+      tag: 'Tradição Zen',
+      title: 'Zazen & Kinhin',
+      description:
+        'Prática guiada de meditação sentada intercalada com caminhada consciente pelos jardins do templo.',
+    },
+    {
+      id: 'mindfulness',
+      tag: 'Bem-estar',
+      title: 'Mindfulness & Práticas Integrativas',
+      description:
+        'Técnicas aplicáveis ao cotidiano para clareza mental, equilíbrio emocional e redução da ansiedade.',
+    },
+    {
+      id: 'musicoterapia',
+      tag: 'Escuta Profunda',
+      title: 'Sinos Tibetanos & Taiko',
+      description:
+        'Vivências sonoras com instrumentos ancestrais e musicoterapia integrativa conduzidas no Hondō.',
+    },
+    {
+      id: 'natureza',
+      tag: 'Banho de Floresta',
+      title: 'Mata Atlântica & Silêncio',
+      description:
+        'Pausas contemplativas ao ar livre no clima serrano de Itapecerica da Serra, longe do ruído urbano.',
+    },
+  ],
+} as const
+
+export const CONTRIBUTION_CONTENT = {
+  eyebrow: 'Apoio à Sangha · Dana',
+  title: 'Sustente a quietude do',
+  titleItalic: 'Templo Enkoji',
+  description:
+    'O Enkoji é um espaço vivo mantido com dedicação pela comunidade. Cada contribuição apoia diretamente a preservação da Mata Atlântica, o cuidado com a arquitetura tradicional e a continuidade das práticas abertas.',
+  purposes: [
+    'Manutenção do salão principal (Hondō), jardins e trilhas na Mata Atlântica',
+    'Acolhimento gratuito nas visitações contemplativas e ações comunitárias',
+    'Preservação dos ensinamentos e materiais para novos praticantes',
+  ],
+  officialCtaLabel: 'Acessar página oficial de contribuição',
+  officialCtaHref: EXTERNAL_LINKS.socialMedia.shop,
+  whatsappCtaLabel: 'Falar com a secretaria no WhatsApp',
+  whatsappCtaHref: EXTERNAL_LINKS.socialMedia.whatsapp,
 } as const
 
 export interface GalleryPlate {

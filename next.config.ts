@@ -13,7 +13,7 @@ const cspHeader = [
   "img-src 'self' data: blob: https:",
   "worker-src 'self' blob:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com",
-  'frame-src https://www.google.com https://maps.google.com',
+  'frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com',
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

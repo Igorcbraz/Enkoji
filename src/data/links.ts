@@ -3,9 +3,13 @@ export const EXTERNAL_LINKS = {
     instagram: 'https://www.instagram.com/temploenkoji/',
     facebook: 'https://www.facebook.com/Templo-Enkoji-702093283924657',
     whatsapp:
-      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20Templo%20Enkoji%20!%20%E2%98%B8%EF%B8%8E',
+      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20visita%C3%A7%C3%A3o%20e%20hor%C3%A1rios%20do%20Templo%20Enkoji.',
+    whatsappRetreats:
+      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20gostaria%20de%20entrar%20na%20lista%20de%20aviso%20para%20os%20pr%C3%B3ximos%20retiros%20e%20viv%C3%AAncias%20no%20Templo%20Enkoji.',
     youtube: 'https://www.youtube.com/@enkojitemplo',
     mapsReview: 'https://g.page/r/CbW4barwEzszEBM/review',
+    tripadvisor:
+      'https://www.tripadvisor.com.br/Attraction_Review-g1731604-d23559127-Reviews-Templo_Enkoji-Itapecerica_da_Serra_State_of_Sao_Paulo.html',
     shop: 'https://www.enkoji.com.br/',
     email: 'mailto:temploenkoji@gmail.com',
   },
@@ -13,9 +17,8 @@ export const EXTERNAL_LINKS = {
     waze: 'https://ul.waze.com/ul?place=ChIJhUh0Wn6yz5QRtbhtqvATOzM&ll=-23.74567900%2C-46.86607150&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location',
     maps: 'https://g.page/r/CbW4barwEzszEBM',
   },
-  schedule: 'https://calendar.google.com/calendar/u/6/r/month/2023/7/1',
-  retreat:
-    'https://www.meuretiro.com.br/experiencia/4so5t9w1/Templo_Enkoji-Mizen_Fotografia_Contemplativa',
+  schedule: 'https://www.instagram.com/temploenkoji/',
+  retreat: 'https://lp.temploenkoji.org.br/',
   joinUs: 'https://linktr.ee/temploenkoji',
 } as const
 
