@@ -2,16 +2,16 @@
 
 import {
   ArrowUpRight,
-  BookOpen,
   ChevronDown,
   Compass,
-  Flower2,
+  Footprints,
   HeartHandshake,
+  HelpCircle,
   Images,
   Menu,
-  MessageCircleHeart,
+  MessageSquareQuote,
   Navigation,
-  Users,
+  Trees,
   X,
 } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
@@ -31,16 +31,16 @@ function renderMobileNavIcon(href: string) {
   switch (href) {
     case '#infos':
       return <Compass className="h-4 w-4 text-moss-600" aria-hidden="true" />
-    case '#history':
-      return <BookOpen className="h-4 w-4 text-moss-600" aria-hidden="true" />
-    case '#monges':
-      return <Users className="h-4 w-4 text-moss-600" aria-hidden="true" />
-    case '#buddhism':
-      return <Flower2 className="h-4 w-4 text-moss-600" aria-hidden="true" />
+    case '/caminhadas':
+      return <Footprints className="h-4 w-4 text-moss-600" aria-hidden="true" />
+    case '#retiros':
+      return <Trees className="h-4 w-4 text-moss-600" aria-hidden="true" />
     case '#gallery':
       return <Images className="h-4 w-4 text-moss-600" aria-hidden="true" />
+    case '#reviews':
+      return <MessageSquareQuote className="h-4 w-4 text-moss-600" aria-hidden="true" />
     default:
-      return <MessageCircleHeart className="h-4 w-4 text-moss-600" aria-hidden="true" />
+      return <HelpCircle className="h-4 w-4 text-moss-600" aria-hidden="true" />
   }
 }
 
@@ -73,10 +73,10 @@ export function Navbar() {
   }, [])
 
   const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith('#')) return
-
     setIsOpen(false)
     setMobileRoutesOpen(false)
+
+    if (!href.startsWith('#')) return
 
     if (window.location.pathname === '/') {
       event.preventDefault()
@@ -112,22 +112,45 @@ export function Navbar() {
             <EnkojiLogo priority className={scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'} />
           </Link>
 
-          <ul className="hidden items-center gap-8 lg:flex">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={`/${item.href}`}
-                  onClick={(event) => handleAnchorClick(event, item.href)}
-                  className="group relative py-1 text-[13px] font-medium tracking-[0.08em] text-moss-800/85 transition-colors hover:text-moss-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
-                >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-0 -bottom-0.5 left-0 h-px origin-center scale-x-0 bg-moss-600/80 transition-transform duration-300 group-hover:scale-x-100"
-                  />
-                </a>
-              </li>
-            ))}
+          <ul className="hidden items-center gap-7 lg:flex">
+            {NAV_ITEMS.map((item) => {
+              const isRoute = item.href.startsWith('/')
+              const linkClasses =
+                'group relative py-1 text-[13px] font-medium tracking-[0.06em] whitespace-nowrap text-moss-800/85 transition-colors hover:text-moss-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600'
+
+              return (
+                <li key={item.href}>
+                  {isRoute ? (
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        setIsOpen(false)
+                        setMobileRoutesOpen(false)
+                      }}
+                      className={linkClasses}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-0 -bottom-0.5 left-0 h-px origin-center scale-x-0 bg-moss-600/80 transition-transform duration-300 group-hover:scale-x-100"
+                      />
+                    </Link>
+                  ) : (
+                    <a
+                      href={`/${item.href}`}
+                      onClick={(event) => handleAnchorClick(event, item.href)}
+                      className={linkClasses}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-0 -bottom-0.5 left-0 h-px origin-center scale-x-0 bg-moss-600/80 transition-transform duration-300 group-hover:scale-x-100"
+                      />
+                    </a>
+                  )}
+                </li>
+              )
+            })}
           </ul>
 
           <div className="flex items-center gap-3">
@@ -169,29 +192,51 @@ export function Navbar() {
               className="mx-auto mt-3 max-w-5xl origin-top rounded-3xl bg-washi/96 p-5 shadow-[0_24px_60px_rgba(42,55,31,0.14)] ring-1 ring-moss-500/10 backdrop-blur-2xl lg:hidden"
             >
               <ul className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item, idx) => (
-                  <m.li
-                    key={item.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.28,
-                      delay: 0.04 + idx * 0.035,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    <a
-                      href={`/${item.href}`}
-                      onClick={(event) => handleAnchorClick(event, item.href)}
-                      className="flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 font-display text-2xl font-light text-moss-800 transition hover:bg-moss-500/10"
+                {NAV_ITEMS.map((item, idx) => {
+                  const isRoute = item.href.startsWith('/')
+                  const itemClasses =
+                    'flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 font-display text-2xl font-light text-moss-800 transition hover:bg-moss-500/10'
+
+                  return (
+                    <m.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: 0.04 + idx * 0.035,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                     >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-moss-500/10">
-                        {renderMobileNavIcon(item.href)}
-                      </span>
-                      <span>{item.label}</span>
-                    </a>
-                  </m.li>
-                ))}
+                      {isRoute ? (
+                        <Link
+                          href={item.href}
+                          onClick={() => {
+                            setIsOpen(false)
+                            setMobileRoutesOpen(false)
+                          }}
+                          className={itemClasses}
+                        >
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-moss-500/10">
+                            {renderMobileNavIcon(item.href)}
+                          </span>
+                          <span>{item.label}</span>
+                        </Link>
+                      ) : (
+                        <a
+                          href={`/${item.href}`}
+                          onClick={(event) => handleAnchorClick(event, item.href)}
+                          className={itemClasses}
+                        >
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-moss-500/10">
+                            {renderMobileNavIcon(item.href)}
+                          </span>
+                          <span>{item.label}</span>
+                        </a>
+                      )}
+                    </m.li>
+                  )
+                })}
               </ul>
 
               {/* Mobile Action Bar: Como chegar (expandable) + Contribuição */}

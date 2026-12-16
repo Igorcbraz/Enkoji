@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { type PointerEvent, useEffect, useRef, useState } from 'react'
 
 import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
 import { Reveal } from '@/components/motion/Reveal'
@@ -43,8 +43,17 @@ export function ValuesSection() {
   const rowOneRef = useRef<HTMLDivElement | null>(null)
   const rowTwoRef = useRef<HTMLDivElement | null>(null)
   const isHoveredRef = useRef(false)
+  const dragRowOneRef = useRef(0)
+  const dragRowTwoRef = useRef(0)
+  const activeDragRef = useRef<{
+    row: 1 | 2
+    pointerId: number
+    startX: number
+    startOffset: number
+  } | null>(null)
+
   const [activeNote, setActiveNote] = useState<string>(
-    'Passe o cursor sobre cada palavra para contemplar os pilares que guiam o Enkoji.'
+    'Passe o cursor ou arraste horizontalmente para contemplar os pilares que guiam o Enkoji.'
   )
 
   useEffect(() => {
@@ -68,17 +77,15 @@ export function ValuesSection() {
       const dt = Math.min((now - lastTime) / 1000, 0.05)
       lastTime = now
 
-      // Frame-rate independent exponential smoothing (silky butter at 60Hz, 120Hz, 144Hz)
       const damping = 1 - Math.exp(-5.5 * dt)
       smoothProgress += (targetProgress - smoothProgress) * damping
 
-      // Gentle ambient water-like drift that pauses softly when hovering a word
-      if (!isHoveredRef.current) {
-        ambientOffset = (ambientOffset + dt * 14) % 900
+      if (!isHoveredRef.current && !activeDragRef.current) {
+        ambientOffset = (ambientOffset + dt * 16) % 900
       }
 
-      const rowOneX = 80 - smoothProgress * 560 - ambientOffset * 0.25
-      const rowTwoX = -480 + smoothProgress * 540 + ambientOffset * 0.25
+      const rowOneX = 80 - smoothProgress * 560 - ambientOffset * 0.25 + dragRowOneRef.current
+      const rowTwoX = -480 + smoothProgress * 540 + ambientOffset * 0.25 + dragRowTwoRef.current
 
       if (rowOneRef.current) {
         rowOneRef.current.style.transform = `translate3d(${rowOneX.toFixed(2)}px, 0, 0)`
@@ -102,6 +109,41 @@ export function ValuesSection() {
       window.cancelAnimationFrame(rafId)
     }
   }, [])
+
+  const handleStartDrag = (row: 1 | 2, event: PointerEvent<HTMLDivElement>) => {
+    activeDragRef.current = {
+      row,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startOffset: row === 1 ? dragRowOneRef.current : dragRowTwoRef.current,
+    }
+  }
+
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = activeDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const dx = event.clientX - drag.startX
+    if (Math.abs(dx) > 6 && !event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+    if (Math.abs(dx) > 6) {
+      const nextOffset = Math.max(-700, Math.min(700, drag.startOffset + dx))
+      if (drag.row === 1) {
+        dragRowOneRef.current = nextOffset
+      } else {
+        dragRowTwoRef.current = nextOffset
+      }
+    }
+  }
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = activeDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    activeDragRef.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
 
   const mission = HISTORY_CONTENT.pillars[0]
   const vision = HISTORY_CONTENT.pillars[1]
@@ -186,7 +228,7 @@ export function ValuesSection() {
         </div>
       </div>
 
-      {/* Part 2: Silky Frame-Rate-Independent Horizontal Kinetic Values River */}
+      {/* Part 2: Silky Draggable + Scroll-Driven Horizontal Kinetic Values River */}
       <div
         className="relative z-10 mt-24 space-y-6 lg:mt-32"
         onMouseEnter={() => {
@@ -203,48 +245,64 @@ export function ValuesSection() {
         </div>
 
         <div className="space-y-3 overflow-x-clip py-4 select-none">
-          {/* Stream 1: Glides Left */}
+          {/* Stream 1: Glides Left — Draggable */}
           <div
-            ref={rowOneRef}
-            className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
+            onPointerDown={(event) => handleStartDrag(1, event)}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            className="cursor-grab touch-pan-y active:cursor-grabbing"
           >
-            {[...VALUES_ROW_ONE, ...VALUES_ROW_ONE, ...VALUES_ROW_ONE].map((item, idx) => (
-              <button
-                key={`${item.word}-${idx}`}
-                type="button"
-                onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
-                onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
-                className={`cursor-pointer font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] focus-visible:outline-none ${
-                  item.filled
-                    ? 'text-moss-700 hover:text-moss-900'
-                    : 'text-stroke-moss italic hover:text-moss-600'
-                }`}
-              >
-                {item.word}
-              </button>
-            ))}
+            <div
+              ref={rowOneRef}
+              className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
+            >
+              {[...VALUES_ROW_ONE, ...VALUES_ROW_ONE, ...VALUES_ROW_ONE].map((item, idx) => (
+                <button
+                  key={`${item.word}-${idx}`}
+                  type="button"
+                  onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  className={`cursor-grab font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] active:cursor-grabbing focus-visible:outline-none ${
+                    item.filled
+                      ? 'text-moss-700 hover:text-moss-900'
+                      : 'text-stroke-moss italic hover:text-moss-600'
+                  }`}
+                >
+                  {item.word}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Stream 2: Glides Right */}
+          {/* Stream 2: Glides Right — Draggable */}
           <div
-            ref={rowTwoRef}
-            className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
+            onPointerDown={(event) => handleStartDrag(2, event)}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            className="cursor-grab touch-pan-y active:cursor-grabbing"
           >
-            {[...VALUES_ROW_TWO, ...VALUES_ROW_TWO, ...VALUES_ROW_TWO].map((item, idx) => (
-              <button
-                key={`${item.word}-${idx}`}
-                type="button"
-                onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
-                onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
-                className={`cursor-pointer font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] focus-visible:outline-none ${
-                  item.filled
-                    ? 'italic text-earth-500 hover:text-earth-700'
-                    : 'text-stroke-earth hover:text-earth-600'
-                }`}
-              >
-                {item.word}
-              </button>
-            ))}
+            <div
+              ref={rowTwoRef}
+              className="flex w-max items-baseline gap-10 px-6 will-change-transform sm:gap-16"
+            >
+              {[...VALUES_ROW_TWO, ...VALUES_ROW_TWO, ...VALUES_ROW_TWO].map((item, idx) => (
+                <button
+                  key={`${item.word}-${idx}`}
+                  type="button"
+                  onMouseEnter={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  onFocus={() => setActiveNote(`${item.word} — ${item.note}`)}
+                  className={`cursor-grab font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.98] font-light tracking-[-0.02em] transition-all duration-300 hover:scale-[1.03] active:cursor-grabbing focus-visible:outline-none ${
+                    item.filled
+                      ? 'italic text-earth-500 hover:text-earth-700'
+                      : 'text-stroke-earth hover:text-earth-600'
+                  }`}
+                >
+                  {item.word}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

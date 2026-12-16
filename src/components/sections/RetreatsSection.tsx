@@ -1,22 +1,22 @@
-import { ArrowUpRight, Compass, Flower2, MessageCircle, Music, Trees } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Compass, Flower2, Footprints, Music, Trees } from 'lucide-react'
+import Link from 'next/link'
 
 import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitTextReveal } from '@/components/motion/SplitTextReveal'
 import { TrackedLink } from '@/components/ui/TrackedLink'
-import { ZenActionButton } from '@/components/ui/ZenActionButton'
 import { RETREATS_CONTENT } from '@/data/content'
 
 function renderPillarIcon(id: string) {
   switch (id) {
     case 'zazen-kinhin':
-      return <Flower2 className="h-5 w-5" aria-hidden="true" />
+      return <Flower2 className="h-4 w-4" aria-hidden="true" />
     case 'mindfulness':
-      return <Compass className="h-5 w-5" aria-hidden="true" />
+      return <Compass className="h-4 w-4" aria-hidden="true" />
     case 'musicoterapia':
-      return <Music className="h-5 w-5" aria-hidden="true" />
+      return <Music className="h-4 w-4" aria-hidden="true" />
     default:
-      return <Trees className="h-5 w-5" aria-hidden="true" />
+      return <Trees className="h-4 w-4" aria-hidden="true" />
   }
 }
 
@@ -51,7 +51,8 @@ export function RetreatsSection() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-screen-2xl space-y-14">
+      <div className="relative z-10 mx-auto max-w-screen-2xl space-y-16">
+        {/* Heading */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
             <Reveal variant="fadeInTop">
@@ -75,81 +76,92 @@ export function RetreatsSection() {
           </div>
         </div>
 
-        {/* 4 Retreat Pillars */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Open-Air Editorial Pillars (Zero Heavy Boxes — unmistakably informational) */}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 border-t border-moss-500/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {RETREATS_CONTENT.pillars.map((pillar, idx) => (
             <Reveal
               key={pillar.id}
               variant="fadeInBottom"
-              delay={0.06 * idx}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-7 backdrop-blur-md transition duration-500 hover:-translate-y-1 sm:p-8 ${
-                idx % 2 === 0
-                  ? 'bg-washi-sage/70 hover:bg-washi-sage'
-                  : 'bg-earth-100/70 hover:bg-earth-100'
-              }`}
+              delay={0.05 * idx}
+              className="space-y-3.5"
             >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                      idx % 2 === 0
-                        ? 'bg-moss-600/12 text-moss-700'
-                        : 'bg-earth-600/12 text-earth-700'
-                    }`}
-                  >
-                    {renderPillarIcon(pillar.id)}
-                  </span>
-                  <span className="rounded-full bg-washi/75 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-ink-muted uppercase">
-                    {pillar.tag}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-3xl leading-tight font-light text-moss-800">
-                  {pillar.title}
-                </h3>
-
-                <p className="text-justify text-sm leading-relaxed text-ink-soft">
-                  {pillar.description}
-                </p>
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-moss-500/10 text-moss-700">
+                  {renderPillarIcon(pillar.id)}
+                </span>
+                <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-earth-600 uppercase">
+                  0{idx + 1} · {pillar.tag}
+                </span>
               </div>
+
+              <h3 className="font-display text-3xl leading-tight font-light text-moss-800">
+                {pillar.title}
+              </h3>
+
+              <p className="text-justify text-sm leading-relaxed text-ink-soft">
+                {pillar.description}
+              </p>
             </Reveal>
           ))}
         </div>
 
-        {/* Dual Conversion CTA Bar */}
-        <Reveal
-          variant="fadeInBottom"
-          delay={0.18}
-          className="flex flex-col items-start justify-between gap-6 rounded-[2.25rem] bg-washi-warm/85 p-7 backdrop-blur-md sm:flex-row sm:items-center sm:p-9"
-        >
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium tracking-[0.2em] text-moss-600 uppercase">
-              Aberto a iniciantes e praticantes
-            </p>
-            <p className="font-display text-2xl font-light text-moss-800 sm:text-3xl">
-              Reserve sua vaga na próxima imersão ou receba aviso de novas datas.
-            </p>
-          </div>
+        {/* Unified Dual-Choice Action Bar — zero outer border frame, crisp fused 2-option bar */}
+        <Reveal variant="fadeInBottom" delay={0.14} className="space-y-4">
+          <p className="text-center text-[11px] font-medium tracking-[0.22em] text-ink-muted uppercase">
+            Escolha sua próxima vivência
+          </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <ZenActionButton
+          <div className="mx-auto grid max-w-4xl grid-cols-1 divide-y divide-washi/15 overflow-hidden rounded-2xl shadow-[0_18px_46px_rgba(42,55,31,0.14)] md:grid-cols-2 md:divide-x md:divide-y-0 md:rounded-full">
+            {/* Option 1: Retreats Pre-reserve */}
+            <TrackedLink
               href={RETREATS_CONTENT.primaryCtaHref}
               analyticsKey="retreats.prereserve"
-              label={RETREATS_CONTENT.primaryCtaLabel}
-              sublabel="lp.temploenkoji.org.br"
-              cursorLabel="RETIROS"
-              variant="moss"
-            />
-
-            <TrackedLink
-              href={RETREATS_CONTENT.secondaryCtaHref}
-              analyticsKey="retreats.waitlist.whatsapp"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-washi/85 px-5 py-3.5 text-xs font-medium tracking-[0.14em] text-moss-800 uppercase shadow-[0_8px_24px_rgba(42,55,31,0.06)] ring-1 ring-moss-500/15 transition duration-300 hover:bg-moss-600 hover:text-washi"
+              data-cursor="RETIROS"
+              className="group relative flex items-center justify-between gap-3 bg-moss-700 px-5 py-3.5 text-washi transition duration-300 hover:bg-moss-800 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-washi md:px-7 md:py-4.5"
             >
-              <MessageCircle className="h-4 w-4 text-moss-600 transition group-hover:text-washi" />
-              <span>Lista de aviso</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-washi/15 text-washi sm:h-10 sm:w-10">
+                  <Trees className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-medium tracking-[0.15em] text-washi/75 uppercase">
+                    Retiro de 1 Dia
+                  </p>
+                  <p className="truncate font-display text-lg leading-tight font-light text-washi sm:text-2xl">
+                    {RETREATS_CONTENT.primaryCtaLabel}
+                  </p>
+                </div>
+              </div>
+
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-washi text-moss-800 transition-transform duration-300 group-hover:scale-105 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </TrackedLink>
+
+            {/* Option 2: Caminhada Zen */}
+            <Link
+              href="/caminhadas"
+              data-cursor="CAMINHADA"
+              className="group relative flex items-center justify-between gap-3 bg-earth-600 px-5 py-3.5 text-washi transition duration-300 hover:bg-earth-700 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-washi md:px-7 md:py-4.5"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-washi/15 text-washi sm:h-10 sm:w-10">
+                  <Footprints className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-medium tracking-[0.15em] text-washi/80 uppercase">
+                    Gratuita · 1º Sábado · 8h
+                  </p>
+                  <p className="truncate font-display text-lg leading-tight font-light text-washi sm:text-2xl">
+                    Conhecer a Caminhada Zen
+                  </p>
+                </div>
+              </div>
+
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-washi text-earth-700 transition-transform duration-300 group-hover:scale-105 group-hover:translate-x-1">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </Reveal>
       </div>

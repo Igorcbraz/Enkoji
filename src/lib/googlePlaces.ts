@@ -75,6 +75,7 @@ export async function getTempleGoogleData(): Promise<TempleGoogleData> {
           initial: getInitial(author),
           rating,
           text: text.length > 210 ? `${text.slice(0, 207).trimEnd()}…` : text,
+          context: 'Avaliação Google Maps',
           source: 'Google',
           relativeTime: item.relativePublishTimeDescription || 'Google Maps',
           tone: idx % 2 === 0 ? 'moss' : 'earth',

@@ -27,6 +27,7 @@ export function buildStructuredData() {
       address: {
         '@type': 'PostalAddress',
         streetAddress: `${SITE.address.street} — ${SITE.address.neighborhood}`,
+        postalCode: SITE.address.postalCode,
         addressLocality: SITE.address.city,
         addressRegion: SITE.address.region,
         addressCountry: SITE.address.country,

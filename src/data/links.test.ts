@@ -7,8 +7,10 @@ import {
   HISTORY_CONTENT,
   MONKS_CONTENT,
   NAV_ITEMS,
+  RETREATS_CONTENT,
   VISIT_CONTENT,
 } from './content'
+import { FAQ_CONTENT } from './faq'
 import { EXTERNAL_LINKS, SOCIAL_CHANNELS } from './links'
 
 describe('EXTERNAL_LINKS and content integrity', () => {
@@ -29,26 +31,32 @@ describe('EXTERNAL_LINKS and content integrity', () => {
   })
 
   it('provides accessible labels for every social channel', () => {
-    expect(SOCIAL_CHANNELS.length).toBe(8)
+    expect(SOCIAL_CHANNELS.length).toBe(6)
     for (const channel of SOCIAL_CHANNELS) {
       expect(channel.label.trim().length).toBeGreaterThan(5)
       expect(channel.analyticsKey.trim().length).toBeGreaterThan(0)
     }
   })
 
-  it('preserves all existing section anchor IDs referenced by navigation', () => {
+  it('validates all navigation items against real anchors or internal routes', () => {
     const sectionIds = new Set<string>([
       VISIT_CONTENT.id,
       HISTORY_CONTENT.id,
       MONKS_CONTENT.id,
       BUDDHISM_CONTENT.id,
+      RETREATS_CONTENT.id,
       COMMUNITY_CONTENT.galleryId,
       COMMUNITY_CONTENT.experienceId,
+      'reviews',
+      FAQ_CONTENT.id,
     ])
 
     for (const item of NAV_ITEMS) {
-      expect(item.href.startsWith('#')).toBe(true)
-      expect(sectionIds.has(item.href.slice(1))).toBe(true)
+      if (item.href.startsWith('#')) {
+        expect(sectionIds.has(item.href.slice(1))).toBe(true)
+      } else {
+        expect(item.href.startsWith('/')).toBe(true)
+      }
     }
   })
 

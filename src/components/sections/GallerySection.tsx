@@ -7,27 +7,39 @@ import { useCallback, useEffect, useState } from 'react'
 
 import altarCeremony from '@/assets/images/background.png'
 import templeTwilight from '@/assets/images/carrousel1.jpg'
+import diversidade from '@/assets/images/curated/diversidade-1.jpg'
+import japaoToshoji from '@/assets/images/curated/japao-toshoji.jpg'
+import retiroGrupo from '@/assets/images/curated/retiro-grupo.jpg'
+import sakuraFachada from '@/assets/images/curated/sakura-fachada.jpg'
 import buddhaBronze from '@/assets/images/grid-footer-1.jpg'
 import sakuraTunnel from '@/assets/images/grid-footer-2.jpg'
 import templeFront from '@/assets/images/grid-footer-3.jpg'
 import { ParallaxFrame } from '@/components/motion/ParallaxFrame'
 import { Reveal } from '@/components/motion/Reveal'
-import { COMMUNITY_CONTENT, GALLERY_PLATES, type GalleryPlate } from '@/data/content'
+import { COMMUNITY_CONTENT, GALLERY_PLATES, type GalleryImageKey } from '@/data/content'
 
-const GALLERY_IMAGES: Record<GalleryPlate['imageKey'], StaticImageData> = {
-  templeTwilight,
+const GALLERY_IMAGES: Record<GalleryImageKey, StaticImageData> = {
+  sakuraFachada,
   buddhaBronze,
-  sakuraTunnel,
+  japaoToshoji,
+  diversidade,
+  retiroGrupo,
   templeFront,
+  templeTwilight,
+  sakuraTunnel,
   altarCeremony,
 }
 
-const BENTO_CLASSES: Record<GalleryPlate['imageKey'], string> = {
-  templeTwilight: 'md:col-span-7 md:row-span-2 aspect-[16/10] md:aspect-auto md:h-full',
+const BENTO_CLASSES: Record<GalleryImageKey, string> = {
+  sakuraFachada: 'md:col-span-7 md:row-span-2 aspect-[4/3] md:aspect-auto md:h-full',
   buddhaBronze: 'md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto md:h-full',
+  japaoToshoji: 'md:col-span-6 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
+  diversidade: 'md:col-span-3 md:row-span-1 aspect-[4/5] md:aspect-auto md:h-full',
+  retiroGrupo: 'md:col-span-3 md:row-span-1 aspect-[4/5] md:aspect-auto md:h-full',
+  templeFront: 'md:col-span-5 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
+  templeTwilight: 'md:col-span-7 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
   sakuraTunnel: 'md:col-span-5 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
-  templeFront: 'md:col-span-7 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
-  altarCeremony: 'md:col-span-12 md:row-span-1 aspect-[16/9] md:aspect-auto md:h-full',
+  altarCeremony: 'md:col-span-7 md:row-span-1 aspect-[16/10] md:aspect-auto md:h-full',
 }
 
 export function GallerySection() {
@@ -64,7 +76,7 @@ export function GallerySection() {
       aria-label="Álbum fotográfico do Templo Enkoji"
       className="relative scroll-mt-24 px-6 py-20 sm:px-12 lg:py-28"
     >
-      {/* Soft feathered kumo clouds & sakura petals behind album */}
+      {/* Soft feathered kumo clouds behind album */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_85%_75%_at_50%_50%,black_45%,transparent_100%)]"
@@ -85,21 +97,20 @@ export function GallerySection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-screen-2xl space-y-8">
-        {/* Whisper-quiet album label */}
         <Reveal variant="fadeIn" className="flex items-center justify-between gap-4">
           <p className="text-xs tracking-[0.22em] text-ink-muted uppercase">
-            Álbum do Templo · registros do silêncio e das estações
+            Álbum do Templo · Sakura, retiros, linhagem no Japão & comunidade
           </p>
           <span aria-hidden="true" className="hidden h-px grow bg-moss-500/15 sm:block" />
         </Reveal>
 
-        {/* Clean, Balanced Bento Grid — uniform gaps, zero empty holes */}
+        {/* Clean, Tight 9-Plate Bento Grid — zero empty gaps */}
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:auto-rows-[245px] md:grid-cols-12 lg:auto-rows-[275px]">
           {GALLERY_PLATES.map((plate, index) => (
             <Reveal
               key={plate.id}
               variant="fadeInBottom"
-              delay={index * 0.05}
+              delay={Math.min(index * 0.04, 0.28)}
               className={BENTO_CLASSES[plate.imageKey]}
             >
               <button
@@ -109,19 +120,22 @@ export function GallerySection() {
                 aria-label={`Ampliar fotografia: ${plate.title}`}
                 className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-[1.75rem] shadow-[0_18px_46px_rgba(42,55,31,0.12)] transition-shadow duration-500 hover:shadow-[0_28px_68px_rgba(42,55,31,0.19)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss-600"
               >
-                <ParallaxFrame className="h-full w-full" intensity={16}>
+                <ParallaxFrame className="h-full w-full" intensity={14}>
                   <Image
                     src={GALLERY_IMAGES[plate.imageKey]}
                     alt={plate.alt}
                     placeholder="blur"
-                    sizes="(max-width: 768px) 94vw, 55vw"
+                    sizes="(max-width: 768px) 94vw, 50vw"
                     className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
                 </ParallaxFrame>
 
                 {/* Subtle caption fades in quietly on hover */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-moss-900/75 via-moss-900/20 to-transparent px-6 pt-12 pb-5 text-left opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-moss-950/80 via-moss-950/25 to-transparent px-5 pt-12 pb-4 text-left opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                   <p className="font-display text-2xl font-light text-washi">{plate.title}</p>
+                  {plate.credit ? (
+                    <p className="text-[11px] text-washi/75">{plate.credit}</p>
+                  ) : null}
                 </div>
               </button>
             </Reveal>
@@ -140,6 +154,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
+            onClick={handleClose}
             className="fixed inset-0 z-100 flex items-center justify-center bg-moss-900/80 p-4 backdrop-blur-xl sm:p-8"
           >
             <m.div
@@ -147,12 +162,18 @@ export function GallerySection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
               className="relative flex w-full max-w-5xl flex-col gap-4 rounded-[2rem] bg-washi p-5 shadow-2xl sm:p-7"
             >
               <div className="flex items-center justify-between gap-4">
-                <p className="font-display text-2xl font-light text-moss-900">
-                  {activePlate.title}
-                </p>
+                <div>
+                  <p className="font-display text-2xl font-light text-moss-900">
+                    {activePlate.title}
+                  </p>
+                  {activePlate.credit ? (
+                    <p className="text-xs text-ink-muted">{activePlate.credit}</p>
+                  ) : null}
+                </div>
                 <button
                   type="button"
                   onClick={handleClose}
@@ -174,7 +195,7 @@ export function GallerySection() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-ink-soft">{activePlate.subtitle}</p>
+                <p className="max-w-2xl text-sm text-ink-soft">{activePlate.subtitle}</p>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"

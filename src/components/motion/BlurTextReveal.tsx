@@ -1,7 +1,7 @@
 'use client'
 
 import { m, useInView } from 'motion/react'
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 
 import { cn } from '@/lib/cn'
 
@@ -13,8 +13,8 @@ interface BlurTextRevealProps {
 }
 
 /**
- * Authorial ink-settling text reveal: words gently emerge from soft blur and subtle vertical lift,
- * evoking sumi-e ink settling into handmade Washi paper.
+ * Authorial ink-settling text reveal: words gently emerge from soft blur and subtle vertical lift.
+ * Uses real text spaces between inline-block word tokens so CSS `text-align: justify` works natively.
  */
 export function BlurTextReveal({
   text,
@@ -30,23 +30,25 @@ export function BlurTextReveal({
   return (
     <span ref={containerRef} className={cn('inline', className)}>
       {words.map((word, index) => (
-        <m.span
-          key={`${word}-${index}`}
-          className="inline-block pr-[0.26em]"
-          initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
-          animate={
-            isVisible
-              ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-              : { opacity: 0, y: 10, filter: 'blur(6px)' }
-          }
-          transition={{
-            duration: 0.65,
-            delay: delay + Math.min(index * 0.022, 0.55),
-            ease: [0.16, 1, 0.3, 1],
-          }}
-        >
-          {word}
-        </m.span>
+        <Fragment key={`${word}-${index}`}>
+          <m.span
+            className="inline-block"
+            initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+            animate={
+              isVisible
+                ? { opacity: 1, y: 0, filter: 'blur(0px)' }
+                : { opacity: 0, y: 10, filter: 'blur(6px)' }
+            }
+            transition={{
+              duration: 0.65,
+              delay: delay + Math.min(index * 0.022, 0.55),
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {word}
+          </m.span>
+          {index < words.length - 1 ? ' ' : null}
+        </Fragment>
       ))}
     </span>
   )

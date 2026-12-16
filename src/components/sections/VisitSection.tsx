@@ -1,16 +1,19 @@
 'use client'
 
 import {
+  ArrowRight,
   ArrowUpRight,
   Calendar,
   ChevronDown,
   Clock,
   Compass,
+  Flower2,
   MapPin,
   Navigation,
   Trees,
 } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
+import Link from 'next/link'
 import { useState } from 'react'
 
 import { BlurTextReveal } from '@/components/motion/BlurTextReveal'
@@ -35,7 +38,10 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
   const locationCard = VISIT_CONTENT.cards[2]
 
   return (
-    <section id={VISIT_CONTENT.id} className="relative scroll-mt-24 px-6 py-24 sm:px-12 lg:py-36">
+    <section
+      id={VISIT_CONTENT.id}
+      className="relative scroll-mt-24 px-6 pt-10 pb-24 sm:px-12 lg:pt-16 lg:pb-32"
+    >
       {/* Feathered Zen sand-garden ripple & bamboo background — zero hard cut-offs */}
       <div
         aria-hidden="true"
@@ -104,8 +110,8 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-screen-2xl grid-cols-1 gap-16 lg:grid-cols-12 lg:items-start lg:gap-12">
-        {/* Left: Sculptural Open-Air Visiting Hours */}
+      <div className="relative z-10 mx-auto grid max-w-screen-2xl grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
+        {/* Left Column: Visiting Hours */}
         <div className="space-y-9 lg:col-span-5">
           <div className="space-y-4">
             <TempleStatusBadge />
@@ -169,13 +175,13 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
           </Reveal>
         </div>
 
-        {/* Right: Organic Translucent Panels — Localização uses position:absolute popover */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7 lg:pt-12">
-          {/* Retreats & Mizen */}
+        {/* Right Column: Balanced 2-Card Top Row + Full-Width Práticas Fixas Panel Underneath */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7 lg:pt-4">
+          {/* Retreats & Vivências */}
           <Reveal
             variant="fadeInBottom"
             delay={0.1}
-            className="group relative flex min-h-88 flex-col justify-between overflow-hidden rounded-[2.25rem] bg-washi-sage/75 p-9 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:bg-washi-sage sm:p-10"
+            className="group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-[2.25rem] bg-washi-sage/75 p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:bg-washi-sage sm:p-9"
           >
             <svg
               viewBox="0 0 180 180"
@@ -219,7 +225,7 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
               </p>
             </div>
 
-            <div className="relative z-10 pt-8">
+            <div className="relative z-10 pt-7">
               <TrackedLink
                 href={retreatCard.href}
                 analyticsKey={retreatCard.analyticsKey}
@@ -232,13 +238,12 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
             </div>
           </Reveal>
 
-          {/* Location + Position-Absolute "Como chegar" Popover (0px card height change) */}
+          {/* Location + Position-Absolute "Como chegar" Popover */}
           <Reveal
             variant="fadeInBottom"
-            delay={0.2}
-            className="group relative flex min-h-88 flex-col justify-between rounded-[2.25rem] bg-earth-100/80 p-9 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:bg-earth-100 sm:mt-12 sm:p-10"
+            delay={0.18}
+            className="group relative flex min-h-80 flex-col justify-between rounded-[2.25rem] bg-earth-100/80 p-8 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:bg-earth-100 sm:p-9"
           >
-            {/* Clipped background watermark layer so popover outside card is never clipped */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.25rem]"
@@ -284,7 +289,7 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
               </div>
             </div>
 
-            <div className="relative z-20 pt-8">
+            <div className="relative z-20 pt-7">
               <button
                 type="button"
                 onClick={() => setRoutesOpen((prev) => !prev)}
@@ -334,6 +339,49 @@ export function VisitSection({ syncedWithGoogle = false }: VisitSectionProps) {
                 ) : null}
               </AnimatePresence>
             </div>
+          </Reveal>
+
+          {/* Práticas Fixas — full-width balanced base below the 2 right cards */}
+          <Reveal
+            variant="fadeInBottom"
+            delay={0.22}
+            className="rounded-[2.25rem] bg-washi-warm/80 p-7 backdrop-blur-md sm:col-span-2 sm:p-8"
+          >
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 text-moss-700">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-moss-500/12">
+                  <Flower2 className="h-4 w-4 text-moss-600" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-medium tracking-[0.2em] uppercase">
+                  Práticas Fixas da Sangha
+                </span>
+              </div>
+              <span className="text-[11px] text-ink-muted">Atividades regulares no templo</span>
+            </div>
+
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
+              {scheduleCard.practices.map((practice) => (
+                <div
+                  key={practice.day}
+                  className="flex items-baseline justify-between gap-3 border-b border-moss-500/10 pb-3 text-xs sm:text-sm"
+                >
+                  <dt className="text-ink-soft">
+                    {'href' in practice && practice.href ? (
+                      <Link
+                        href={practice.href}
+                        className="inline-flex items-center gap-1 font-medium text-moss-800 underline decoration-moss-500/40 underline-offset-4 transition hover:text-moss-600"
+                      >
+                        <span>{practice.day}</span>
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      practice.day
+                    )}
+                  </dt>
+                  <dd className="text-right font-medium text-moss-800">{practice.hours}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
       </div>

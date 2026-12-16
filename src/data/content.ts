@@ -9,11 +9,11 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { index: '01', label: 'Visitação', href: '#infos' },
-  { index: '02', label: 'História', href: '#history' },
-  { index: '03', label: 'Monges', href: '#monges' },
-  { index: '04', label: 'Budismo', href: '#buddhism' },
-  { index: '05', label: 'Galeria', href: '#gallery' },
-  { index: '06', label: 'Comunidade', href: '#experience' },
+  { index: '02', label: 'Caminhada Zen', href: '/caminhadas' },
+  { index: '03', label: 'Retiros', href: '#retiros' },
+  { index: '04', label: 'Galeria', href: '#gallery' },
+  { index: '05', label: 'Depoimentos', href: '#reviews' },
+  { index: '06', label: 'Dúvidas', href: '#faq' },
 ] as const
 
 export const HERO_CONTENT = {
@@ -21,7 +21,7 @@ export const HERO_CONTENT = {
   title: 'Templo Enkoji',
   subtitleItalic: 'O silêncio vivo da Mata Atlântica.',
   description:
-    'Um santuário sustentável da tradição budista japonesa Zen, cercado por mata nativa, fauna silvestre e o clima serrano ameno — um refúgio dedicado à meditação, à presença e ao cultivo da paz interior.',
+    'Um santuário sustentável da tradição budista japonesa Sōtō Zen, cercado por mata nativa, fauna silvestre e o clima serrano ameno — um refúgio dedicado à meditação, à presença e ao cultivo da paz interior.',
   primaryCtaLabel: 'Planejar visita',
   primaryCtaHref: '#infos',
   secondaryCtaLabel: 'Junte-se a nós',
@@ -38,24 +38,30 @@ export const HERO_CONTENT = {
 export const VISIT_CONTENT = {
   id: 'infos',
   chapter: '01 / 06',
-  badge: 'Visitação, horários e retiros',
+  badge: 'Práticas, horários e rotas',
   title: 'Venha nos',
   titleItalic: 'visitar',
   caption:
-    'Conheça os horários de funcionamento, vivências meditativas e caminhos para chegar ao templo.',
+    'O Enkoji funciona em horário restrito voltado às práticas contemplativas, cerimônias da sangha e agendamentos de grupos.',
   scheduleNote:
-    'Para cerimônias especiais e programação atualizada da semana, confirme também pelo Instagram ou WhatsApp oficial.',
+    'Para confirmar a programação da semana, datas de retiros ou agendar grupos, consulte o Instagram @temploenkoji ou nossos grupos oficiais no WhatsApp.',
   cards: [
     {
       id: 'schedule',
       number: '01',
       icon: 'clock',
-      title: 'Horários',
-      summary: 'Aberto ao público para visitação contemplativa e atividades da sangha.',
+      title: 'Horários de Visitação',
+      summary: 'Aberto ao público para visitação contemplativa e práticas da sangha.',
       lines: [
         { day: 'Segunda a sexta', hours: '09h às 14h' },
         { day: 'Sábado', hours: '09h às 12h' },
         { day: 'Domingo', hours: '09h às 13h' },
+      ],
+      practices: [
+        { day: 'Zazen (meditação)', hours: 'Domingos · 10h às 12h' },
+        { day: 'Caminhada Zen', hours: '1º sábado · 8h', href: '/caminhadas' },
+        { day: 'Cerimônia aos Antepassados', hours: '2º domingo do mês' },
+        { day: 'Visitas em grupo', hours: 'Mediante agendamento' },
       ],
       buttonLabel: 'Ver programação',
       href: EXTERNAL_LINKS.schedule,
@@ -68,7 +74,7 @@ export const VISIT_CONTENT = {
       icon: 'users',
       title: 'Retiros & Vivências',
       summary:
-        'Retiros de 1 dia abertos a iniciantes e praticantes: Zazen, Kinhin, Mindfulness, Mizen e musicoterapia com sinos tibetanos e taiko em meio à Mata Atlântica.',
+        'Retiros de 1 dia abertos a iniciantes e praticantes: Zazen, Yoga, Tai Chi, Banho de Floresta, Mizen e musicoterapia em meio à Mata Atlântica.',
       lines: [],
       buttonLabel: 'Conhecer retiros',
       href: EXTERNAL_LINKS.retreat,
@@ -85,7 +91,7 @@ export const VISIT_CONTENT = {
       lines: [
         {
           day: 'Endereço',
-          hours: 'R. Izequias Hengles, 1 · Itapecerica da Serra, SP',
+          hours: 'R. Izequias Hengles, 485 · Itapecerica da Serra, SP',
         },
       ],
       buttonLabel: 'Encontrar rotas',
@@ -102,16 +108,16 @@ export const HISTORY_CONTENT = {
   badge: 'Crônica e propósito',
   title: 'Uma década esculpida em',
   titleItalic: 'silêncio e madeira',
-  lead: 'O Enkoji — Templo do Círculo Luminoso — é um templo da tradição budista japonesa Zen voltado à transmissão de ensinamentos e práticas meditativas no Brasil.',
+  lead: 'O Enkoji — Templo do Círculo Luminoso — é um templo da tradição budista japonesa Sōtō Zen voltado à transmissão de ensinamentos e práticas meditativas no Brasil.',
   paragraphs: [
     'Idealizado por seu fundador e primeiro abade, o Rev. Tensho Ohata (nascido em 1918 no Japão e falecido em 2017), o templo teve suas obras iniciadas em 1991 para acolher com plenitude a crescente comunidade e os serviços religiosos nascidos da atuação do reverendo junto ao Kinkaku-ji.',
-    'A construção atravessou dez anos de dedicação silenciosa até a inauguração oficial em 2001 — cerimônia que reuniu autoridades de Itapecerica da Serra, praticantes de diversas regiões do Brasil e convidados vindos do Japão.',
+    'A construção atravessou dez anos de dedicação silenciosa até a inauguração oficial em 2001 — cerimônia que reuniu autoridades de Itapecerica da Serra, praticantes de diversas regiões do Brasil e convidados vindos do Japão. Hoje o templo também integra o Guia de Religiões Orientais de São Paulo e possui certificação CADASTUR pelo Ministério do Turismo.',
   ],
   milestones: [
     { year: '1918', label: 'Nascimento do Rev. Tensho Ohata no Japão' },
     { year: '1991', label: 'Início da construção do Templo Enkoji na serra' },
     { year: '2001', label: 'Inauguração oficial e abertura à comunidade' },
-    { year: 'Hoje', label: 'Mais de duas décadas de Zazen, retiros e sangha viva' },
+    { year: 'Hoje', label: 'Mais de duas décadas de Zazen, Caminhada Zen e retiros' },
   ],
   pillars: [
     {
@@ -182,14 +188,14 @@ export const MONKS_CONTENT = {
     },
     {
       id: 'marcos-lopes',
-      role: 'Coordenador e Monge',
+      role: 'Coordenador e Monge (Kōhō)',
       name: 'Monge Marcos Lopes',
       alt: 'Retrato do Monge Marcos Lopes sob as cerejeiras em flor no Templo Enkoji',
       summary:
-        'Coordenador e Monge do Templo Enkoji, une prática contemplativa, música, saúde, fotografia Fine Art e educação ambiental.',
+        'Monge Kōhō, coordenador do Enkoji, realizou treinamento monástico de Ango no Japão (Tōshōji) e cerimônia de Zuise em Daihonzan Eiheiji, unindo Zen, música e saúde.',
       fullBio:
-        'Bacharel em Musicoterapia pela FMU e facilitador de círculos de tambores comunitários (RTBrasil), lecionou música no curso técnico do Conservatório Beethoven por mais de 17 anos. Possui formação como facilitador em Meditação na Saúde pela Unifesp, especialização em docência em meditação pela Estácio, produção cultural e administração de conflitos pelo Senac, liderança comunitária pelo Senad, educação ambiental pelo Senai, ESG pela INBS e MBA em Growth Marketing pela Unopar. Coordenador e Monge do Templo Zen Budista Enkoji, fotógrafo Fine Art e palestrante em instituições educacionais, culturais e corporativas.',
-      highlights: ['Meditação na Saúde · Unifesp', 'Musicoterapia · FMU', 'Fotografia Fine Art'],
+        'Coordenador e Monge do Templo Zen Budista Enkoji (nome monástico Kōhō), realizou meses de treinamento monástico de Ango no Templo Tōshōji (Okayama, Japão) e participou da cerimônia tradicional de Zuise nos templos-sede da escola Sōtō Zen, incluindo Daihonzan Eiheiji. Bacharel em Musicoterapia pela FMU e facilitador de círculos de tambores comunitários (RTBrasil), lecionou música no Conservatório Beethoven por mais de 17 anos. Possui formação em Meditação na Saúde pela Unifesp, educação ambiental pelo Senai, ESG pela INBS e atua também como fotógrafo Fine Art e palestrante.',
+      highlights: ['Treinamento Sōtō Zen · Japão', 'Meditação · Unifesp', 'Musicoterapia · FMU'],
       imageKey: 'person2',
     },
     {
@@ -250,8 +256,6 @@ export const RETREATS_CONTENT = {
     'Experiências guiadas pelos monges do Enkoji para iniciantes e praticantes que buscam desacelerar, reduzir o estresse e reconectar corpo e mente em meio à mata preservada.',
   primaryCtaLabel: 'Ver datas e pré-reserva',
   primaryCtaHref: EXTERNAL_LINKS.retreat,
-  secondaryCtaLabel: 'Entrar na lista de aviso (WhatsApp)',
-  secondaryCtaHref: EXTERNAL_LINKS.socialMedia.whatsappRetreats,
   pillars: [
     {
       id: 'zazen-kinhin',
@@ -262,8 +266,8 @@ export const RETREATS_CONTENT = {
     },
     {
       id: 'mindfulness',
-      tag: 'Bem-estar',
-      title: 'Mindfulness & Práticas Integrativas',
+      tag: 'Corpo & Mente',
+      title: 'Yoga, Tai Chi & Mindfulness',
       description:
         'Técnicas aplicáveis ao cotidiano para clareza mental, equilíbrio emocional e redução da ansiedade.',
     },
@@ -292,7 +296,7 @@ export const CONTRIBUTION_CONTENT = {
     'O Enkoji é um espaço vivo mantido com dedicação pela comunidade. Cada contribuição apoia diretamente a preservação da Mata Atlântica, o cuidado com a arquitetura tradicional e a continuidade das práticas abertas.',
   purposes: [
     'Manutenção do salão principal (Hondō), jardins e trilhas na Mata Atlântica',
-    'Acolhimento gratuito nas visitações contemplativas e ações comunitárias',
+    'Acolhimento nas práticas abertas, Zazen e Caminhada Zen gratuita',
     'Preservação dos ensinamentos e materiais para novos praticantes',
   ],
   officialCtaLabel: 'Acessar página oficial de contribuição',
@@ -301,55 +305,97 @@ export const CONTRIBUTION_CONTENT = {
   whatsappCtaHref: EXTERNAL_LINKS.socialMedia.whatsapp,
 } as const
 
+export type GalleryImageKey =
+  | 'templeTwilight'
+  | 'sakuraFachada'
+  | 'buddhaBronze'
+  | 'sakuraTunnel'
+  | 'templeFront'
+  | 'retiroGrupo'
+  | 'japaoToshoji'
+  | 'diversidade'
+  | 'altarCeremony'
+
 export interface GalleryPlate {
   id: string
-  imageKey: 'templeTwilight' | 'buddhaBronze' | 'sakuraTunnel' | 'templeFront' | 'altarCeremony'
+  imageKey: GalleryImageKey
   title: string
   subtitle: string
+  credit?: string
   alt: string
-  aspectClass: string
 }
 
 export const GALLERY_PLATES: readonly GalleryPlate[] = [
   {
-    id: 'temple-twilight',
-    imageKey: 'templeTwilight',
-    title: 'Arquitetura na Serra',
-    subtitle: 'Telhado tradicional emoldurado pela Mata Atlântica ao entardecer',
-    alt: 'Fachada do Templo Enkoji com lanternas de pedra e vegetação da Mata Atlântica ao fundo',
-    aspectClass: 'md:col-span-7 aspect-[16/10]',
+    id: 'sakura-fachada',
+    imageKey: 'sakuraFachada',
+    title: 'Temporada de Sakura',
+    subtitle:
+      'A efemeridade da florada das cerejeiras (fim de julho a agosto) emoldurando a fachada e as lanternas de pedra do Enkoji.',
+    credit: 'Foto: @marklopesfotos · via @turismoitapecerica',
+    alt: 'Fachada do Templo Enkoji emoldurada por cerejeiras rosas em flor e lanternas de pedra',
   },
   {
     id: 'buddha-bronze',
     imageKey: 'buddhaBronze',
     title: 'Vitarka Mudrā',
-    subtitle: 'Escultura de Buda em gesto de ensino e transmissão',
+    subtitle: 'Escultura de Buda em gesto de ensino e transmissão serena nos jardins.',
     alt: 'Estátua de Buda sentado em bronze sobre pedestal de lótus no Templo Enkoji',
-    aspectClass: 'md:col-span-5 aspect-[4/5]',
   },
   {
-    id: 'sakura-tunnel',
-    imageKey: 'sakuraTunnel',
-    title: 'Alameda das Cerejeiras',
-    subtitle: 'Floração sazonal de sakura nos jardins do templo',
-    alt: 'Caminho sob arco de cerejeiras rosas em flor nos jardins do Templo Enkoji',
-    aspectClass: 'md:col-span-5 aspect-[4/3]',
+    id: 'japao-toshoji',
+    imageKey: 'japaoToshoji',
+    title: 'Linhagem Sōtō Zen · Japão',
+    subtitle:
+      'Encerramento do ciclo de treinamento monástico de Ango do Monge Kōhō no Templo Tōshōji, trazendo a prática viva do Japão ao Enkoji.',
+    credit: 'Acervo @temploenkoji · Templo Tōshōji (Japão)',
+    alt: 'Monges em mantos tradicionais Sōtō Zen reunidos nas escadas de pedra do Templo Tōshōji no Japão',
+  },
+  {
+    id: 'diversidade',
+    imageKey: 'diversidade',
+    title: 'Acolhimento e Igualdade',
+    subtitle:
+      'A representação de Buda transcende cor, gênero e idade — registro celebrando a diversidade e a consciência humana no templo.',
+    credit: 'Foto: @hebertsantos_retrato',
+    alt: 'Monge sorrindo ao ar livre ao lado de visitantes vestindo trajes e turbantes de referência africana nos jardins do Templo Enkoji',
+  },
+  {
+    id: 'retiro-grupo',
+    imageKey: 'retiroGrupo',
+    title: 'Retiro de Um Dia',
+    subtitle:
+      'Conversa e orientação do Monge Kōhō no gramado junto ao lago e à Mata Atlântica durante uma imersão contemplativa.',
+    credit: 'Acervo @temploenkoji',
+    alt: 'Monge conduzindo conversa ao ar livre com grupo de participantes diante do lago e da mata no Templo Enkoji',
   },
   {
     id: 'temple-front',
     imageKey: 'templeFront',
     title: 'Portal e Kannon',
-    subtitle: 'Entrada principal com pilares laqueados, lanternas tōrō e estátua de Kannon',
+    subtitle: 'Entrada principal com pilares laqueados, lanternas tōrō e estátua de Kannon.',
     alt: 'Vista frontal simétrica do Templo Enkoji com degraus vermelhos, gramado e estátua de Kannon à direita',
-    aspectClass: 'md:col-span-7 aspect-[16/10]',
+  },
+  {
+    id: 'temple-twilight',
+    imageKey: 'templeTwilight',
+    title: 'Arquitetura na Serra',
+    subtitle: 'Telhado tradicional emoldurado pela Mata Atlântica ao entardecer.',
+    alt: 'Fachada do Templo Enkoji com lanternas de pedra e vegetação da Mata Atlântica ao fundo',
   },
   {
     id: 'altar-ceremony',
     imageKey: 'altarCeremony',
     title: 'Cerimônia no Hondō',
-    subtitle: 'Momento de reverência diante do altar principal',
+    subtitle: 'Momento de reverência diante do altar principal iluminado por velas.',
     alt: 'Cerimônia budista no salão principal do Templo Enkoji diante do altar iluminado por velas',
-    aspectClass: 'md:col-span-12 aspect-[21/9]',
+  },
+  {
+    id: 'sakura-tunnel',
+    imageKey: 'sakuraTunnel',
+    title: 'Alameda das Cerejeiras',
+    subtitle: 'Caminho sob arco de cerejeiras rosas em flor nos jardins do templo.',
+    alt: 'Caminho sob arco de cerejeiras rosas em flor nos jardins do Templo Enkoji',
   },
 ] as const
 
@@ -360,7 +406,7 @@ export const COMMUNITY_CONTENT = {
   galleryTitle: 'Luz, pedra e',
   galleryTitleItalic: 'florescimento',
   galleryCaption:
-    'Registros reais da arquitetura, do Zendo e das estações no Templo Enkoji. Clique em qualquer imagem para ampliar.',
+    'Registros reais da arquitetura, das estações, dos retiros e da sangha no Templo Enkoji. Clique em qualquer imagem para ampliar.',
   experienceId: 'experience',
   experienceChapter: '06 / 06',
   badge: 'Comunidade e localização',

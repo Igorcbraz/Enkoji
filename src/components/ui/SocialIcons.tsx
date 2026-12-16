@@ -2,8 +2,10 @@ import { Compass, Mail } from 'lucide-react'
 
 import type { SocialChannelId } from '@/data/links'
 
+export type ExtendedIconId = SocialChannelId | 'maps' | 'waze' | 'google' | 'tripadvisor'
+
 interface SocialIconProps {
-  id: SocialChannelId
+  id: ExtendedIconId
   className?: string
 }
 
@@ -37,6 +39,33 @@ export function SocialIcon({ id, className = 'h-6 w-6 md:h-8 md:w-8' }: SocialIc
       return <Mail aria-hidden="true" className={className} />
     case 'linktree':
       return <Compass aria-hidden="true" className={className} />
+    case 'google':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+          <path
+            fill="#4285F4"
+            d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09Z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"
+          />
+        </svg>
+      )
+    case 'tripadvisor':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+          <path d="M12 5.4c-2.98 0-5.64.94-7.65 2.43L2.5 6.87c.38 1.23.95 2.38 1.72 3.32a5.04 5.04 0 0 0-.65 2.48 5.1 5.1 0 0 0 5.1 5.1c1.38 0 2.63-.55 3.55-1.44L12 18.6l-.22-2.27c.92.89 2.17 1.44 3.55 1.44a5.1 5.1 0 0 0 5.1-5.1c0-.9-.24-1.75-.65-2.48.77-.94 1.34-2.09 1.72-3.32l-1.85.96C17.64 6.34 14.98 5.4 12 5.4Zm0 1.65c1.94 0 3.73.54 5.16 1.43a5.08 5.08 0 0 0-5.16 3.24 5.08 5.08 0 0 0-5.16-3.24A10.1 10.1 0 0 1 12 7.05Zm-3.33 2.5a3.12 3.12 0 1 1 0 6.24 3.12 3.12 0 0 1 0-6.24Zm6.66 0a3.12 3.12 0 1 1 0 6.24 3.12 3.12 0 0 1 0-6.24Zm-6.66 1.56a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12Zm6.66 0a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12Z" />
+        </svg>
+      )
     case 'maps':
       return (
         <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>

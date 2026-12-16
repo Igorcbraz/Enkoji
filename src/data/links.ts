@@ -3,13 +3,16 @@ export const EXTERNAL_LINKS = {
     instagram: 'https://www.instagram.com/temploenkoji/',
     facebook: 'https://www.facebook.com/Templo-Enkoji-702093283924657',
     whatsapp:
-      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20visita%C3%A7%C3%A3o%20e%20hor%C3%A1rios%20do%20Templo%20Enkoji.',
-    whatsappRetreats:
-      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20gostaria%20de%20entrar%20na%20lista%20de%20aviso%20para%20os%20pr%C3%B3ximos%20retiros%20e%20viv%C3%AAncias%20no%20Templo%20Enkoji.',
-    youtube: 'https://www.youtube.com/@enkojitemplo',
+      'https://api.whatsapp.com/send?phone=5511913529667&text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20programa%C3%A7%C3%A3o%20e%20pr%C3%A1ticas%20do%20Templo%20Enkoji.',
+    whatsappGroupZazen: 'https://chat.whatsapp.com/FeFXfVFLM5E61T3rx1VgqG',
+    whatsappGroupCaminhada: 'https://chat.whatsapp.com/LTBmtwAgOK42F1PB7oVvDE?mode=gi_t',
+    whatsappGroupRetiro: 'https://chat.whatsapp.com/IYqq4JsJn5d0e9pqVr8gJe?mode=gi_t',
+    youtube: 'https://www.youtube.com/@temploenkoji',
     mapsReview: 'https://g.page/r/CbW4barwEzszEBM/review',
     tripadvisor:
       'https://www.tripadvisor.com.br/Attraction_Review-g1731604-d23559127-Reviews-Templo_Enkoji-Itapecerica_da_Serra_State_of_Sao_Paulo.html',
+    sympla: 'https://www.sympla.com.br/produtor/temploenkoji',
+    meuRetiro: 'https://www.meuretiro.com.br/templo-enkoji',
     shop: 'https://www.enkoji.com.br/',
     email: 'mailto:temploenkoji@gmail.com',
   },
@@ -19,11 +22,11 @@ export const EXTERNAL_LINKS = {
   },
   schedule: 'https://www.instagram.com/temploenkoji/',
   retreat: 'https://lp.temploenkoji.org.br/',
-  joinUs: 'https://linktr.ee/temploenkoji',
+  joinUs: 'https://chat.whatsapp.com/FeFXfVFLM5E61T3rx1VgqG',
 } as const
 
 export type SocialChannelId =
-  'instagram' | 'facebook' | 'whatsapp' | 'youtube' | 'email' | 'maps' | 'waze' | 'linktree'
+  'instagram' | 'facebook' | 'whatsapp' | 'youtube' | 'email' | 'linktree'
 
 export interface SocialChannel {
   id: SocialChannelId
@@ -32,6 +35,10 @@ export interface SocialChannel {
   analyticsKey: string
 }
 
+/**
+ * Unified footer/community social bar (6 channels — clean 3x2 mobile grid & single desktop bar).
+ * Maps & Waze live prominently in VisitSection, Navbar mobile drawer, and AddressMap.
+ */
 export const SOCIAL_CHANNELS: readonly SocialChannel[] = [
   {
     id: 'instagram',
@@ -40,10 +47,10 @@ export const SOCIAL_CHANNELS: readonly SocialChannel[] = [
     analyticsKey: 'socialMedia.instagram',
   },
   {
-    id: 'facebook',
-    label: 'Facebook do Templo Enkoji',
-    href: EXTERNAL_LINKS.socialMedia.facebook,
-    analyticsKey: 'socialMedia.facebook',
+    id: 'youtube',
+    label: 'YouTube do Templo Enkoji',
+    href: EXTERNAL_LINKS.socialMedia.youtube,
+    analyticsKey: 'socialMedia.youtube',
   },
   {
     id: 'whatsapp',
@@ -52,10 +59,10 @@ export const SOCIAL_CHANNELS: readonly SocialChannel[] = [
     analyticsKey: 'socialMedia.whatsapp',
   },
   {
-    id: 'youtube',
-    label: 'YouTube do Templo Enkoji',
-    href: EXTERNAL_LINKS.socialMedia.youtube,
-    analyticsKey: 'socialMedia.youtube',
+    id: 'facebook',
+    label: 'Facebook do Templo Enkoji',
+    href: EXTERNAL_LINKS.socialMedia.facebook,
+    analyticsKey: 'socialMedia.facebook',
   },
   {
     id: 'email',
@@ -64,21 +71,9 @@ export const SOCIAL_CHANNELS: readonly SocialChannel[] = [
     analyticsKey: 'socialMedia.email',
   },
   {
-    id: 'maps',
-    label: 'Abrir localização no Google Maps',
-    href: EXTERNAL_LINKS.track.maps,
-    analyticsKey: 'track.maps',
-  },
-  {
-    id: 'waze',
-    label: 'Abrir rota no Waze',
-    href: EXTERNAL_LINKS.track.waze,
-    analyticsKey: 'track.waze',
-  },
-  {
     id: 'linktree',
-    label: 'Todos os links oficiais do Templo Enkoji',
-    href: EXTERNAL_LINKS.joinUs,
-    analyticsKey: 'joinUs',
+    label: 'Sympla · Eventos e inscrições do Templo Enkoji',
+    href: EXTERNAL_LINKS.socialMedia.sympla,
+    analyticsKey: 'socialMedia.sympla',
   },
 ] as const

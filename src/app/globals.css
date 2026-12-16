@@ -17,6 +17,7 @@
   --color-moss-700: #354427;
   --color-moss-800: #27331d;
   --color-moss-900: #1b2414;
+  --color-moss-950: #11170d;
 
   /* Secondary Warm Earth / Hinoki Wood Brown (#806C64 family) */
   --color-earth-100: #f3ece4;
@@ -26,6 +27,7 @@
   --color-earth-500: #806c64;
   --color-earth-600: #68564e;
   --color-earth-700: #4f403a;
+  --color-earth-800: #3a2e29;
 
   /* Ink Hierarchy (WCAG AAA/AA on Light Washi) */
   --color-ink: oklch(0.22 0.022 135);
@@ -105,4 +107,14 @@
 
 .animate-float-slow {
   animation: float-slow 9s ease-in-out infinite;
+}
+
+/* Guarantee 100% full-bleed sizing for YouTube & Instagram iframes across all browsers */
+.zen-video-embed iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
 }

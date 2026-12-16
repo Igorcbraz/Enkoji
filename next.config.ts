@@ -7,13 +7,13 @@ const bundleAnalyzer = withBundleAnalyzer({
 
 const cspHeader = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com https://www.youtube.com https://s.ytimg.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob: https:",
   "worker-src 'self' blob:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com",
-  'frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com',
+  'frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com',
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -99,7 +99,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/:path*.(avif|webp|jpg|jpeg|png|svg|ico|woff2)',
+        source: '/:path*.(avif|webp|jpg|jpeg|png|svg|ico|woff2|mp4|webm)',
         headers: [
           {
             key: 'Cache-Control',
