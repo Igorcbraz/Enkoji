@@ -1,0 +1,42 @@
+export const SITE = {
+  name: 'Templo Enkoji',
+  shortName: 'Enkoji',
+  meaning: 'Templo do Círculo Luminoso',
+  title: 'Templo Enkoji — Templo Budista Zen em Itapecerica da Serra',
+  description:
+    'Templo da tradição budista japonesa Zen em meio à Mata Atlântica em Itapecerica da Serra (SP). Fundado pelo Rev. Tensho Ohata e inaugurado em 2001 — meditação Zazen, retiros e ensinamentos.',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://temploenkoji.org.br').replace(/\/$/, ''),
+  locale: 'pt_BR',
+  language: 'pt-BR',
+  themeColor: '#F5F2EA',
+  backgroundColor: '#F5F2EA',
+  email: 'temploenkoji@gmail.com',
+  phone: '+55 11 91352-9667',
+  coordinatesDisplay: '23°44\'44"S · 46°51\'58"W',
+  address: {
+    street: 'R. Izequias Hengles',
+    city: 'Itapecerica da Serra',
+    region: 'SP',
+    country: 'BR',
+    formatted: 'R. Izequias Hengles — Itapecerica da Serra, SP',
+  },
+  geo: {
+    latitude: -23.745679,
+    longitude: -46.8660715,
+  },
+  googleMapsEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.0478203500575!2d-46.86826018509086!3d-23.745674074309456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cfb27e5a744885%3A0x333b13f0aa6db8b5!2sTemplo%20Enkoji!5e0!3m2!1spt-BR!2sbr!4v1672166189508!5m2!1spt-BR!2sbr',
+  keywords: [
+    'Templo Enkoji',
+    'Templo do Círculo Luminoso',
+    'Templo Budista Zen',
+    'Budismo Zen Brasil',
+    'Meditação Itapecerica da Serra',
+    'Retiro Zen São Paulo',
+    'Rev. Tensho Ohata',
+    'Templo Budista São Paulo',
+    'Zazen',
+    'Mizen',
+    'Mata Atlântica',
+  ],
+} as const

@@ -1,4 +1,3 @@
-
 <h1 align="center">
   <br>
     <a href="https://temploenkoji.org.br/">
@@ -42,13 +41,15 @@ $ cd Enkoji
 # Install dependencies
 $ npm install
 
-# Run the app
-$ npm start
+# Run the development server
+$ npm run dev
+
+# Run full validation (typecheck, lint, tests, production build)
+$ npm run check
 ```
 
 > **Note**
 > If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
-
 
 ## Related
 
@@ -59,7 +60,7 @@ $ npm start
 ## You may also like...
 
 - [Calculator](https://github.com/Igorcbraz/Calculadora) - Explain prefer-color-scheme with calculator project
-- [GitFest](https://github.com/Igorcbraz/GitFest) - Generate a festival invite based on your top Github repositories 
+- [GitFest](https://github.com/Igorcbraz/GitFest) - Generate a festival invite based on your top Github repositories
 
 ## Support
 

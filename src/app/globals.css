@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme inline {
+  /* Luminous Washi & Serra Mist Light Canvas */
+  --color-washi: oklch(0.962 0.012 92);
+  --color-washi-warm: oklch(0.935 0.016 86);
+  --color-washi-sage: oklch(0.932 0.018 128);
+  --color-washi-deep: oklch(0.895 0.018 90);
+
+  /* Temple Enkoji Primary Identity — Moss & Forest Green (#50643C family) */
+  --color-moss-100: #cee4b6;
+  --color-moss-200: #adc295;
+  --color-moss-300: #8da276;
+  --color-moss-400: #6e8258;
+  --color-moss-500: #50643c;
+  --color-moss-600: #425431;
+  --color-moss-700: #354427;
+  --color-moss-800: #27331d;
+  --color-moss-900: #1b2414;
+
+  /* Secondary Warm Earth / Hinoki Wood Brown (#806C64 family) */
+  --color-earth-100: #f3ece4;
+  --color-earth-200: #dfd1c2;
+  --color-earth-300: #c2ae9a;
+  --color-earth-400: #9f8976;
+  --color-earth-500: #806c64;
+  --color-earth-600: #68564e;
+  --color-earth-700: #4f403a;
+
+  /* Ink Hierarchy (WCAG AAA/AA on Light Washi) */
+  --color-ink: oklch(0.22 0.022 135);
+  --color-ink-soft: oklch(0.38 0.022 130);
+  --color-ink-muted: oklch(0.49 0.018 115);
+
+  /* Fonts */
+  --font-brush: var(--font-brush), Georgia, cursive;
+  --font-display: var(--font-display), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-washi);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-washi);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(80, 100, 60, 0.22);
+    color: var(--color-moss-900);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-washi);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(80, 100, 60, 0.3);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(80, 100, 60, 0.55);
+  }
+}
+
+/* Outlined editorial stroke text for the kinetic Values river */
+.text-stroke-moss {
+  -webkit-text-stroke: 1.25px rgba(80, 100, 60, 0.48);
+  color: transparent;
+}
+
+.text-stroke-earth {
+  -webkit-text-stroke: 1.25px rgba(128, 108, 100, 0.52);
+  color: transparent;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
