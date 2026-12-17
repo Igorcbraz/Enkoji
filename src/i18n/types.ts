@@ -367,10 +367,12 @@ export interface TranslationDictionary {
     titleItalic: string
     description: string
     purposes: readonly string[]
+    pillars: readonly [string, string, string]
     pixLabel: string
     copyBtn: string
+    copyCodeBtn: string
     copiedBtn: string
-    officialCta: string
+    voluntaryNote: string
     whatsappCta: string
     closeAria: string
   }
